@@ -954,6 +954,28 @@ function toNumber(v) {
   return Number.isFinite(n) ? n : null;
 }
 
+// The entities a threshold can be pointed at: the ones a dashboard can move.
+function thresholdEntityIds(hass) {
+  if (!hass || !hass.states) return [];
+  return Object.keys(hass.states)
+    .filter((id) => id.startsWith("input_number.") || id.startsWith("number."))
+    .sort();
+}
+
+// A threshold may be given as a plain number or as the entity holding it, so
+// the alert point can be moved with a slider from the dashboard instead of by
+// editing the card. An entity whose state is not a number counts as unset, and
+// the default takes over rather than the alert disappearing.
+function thresholdOf(hass, v) {
+  const n = toNumber(v);
+  if (n !== null) return n;
+  if (typeof v === "string" && hass && hass.states) {
+    const st = hass.states[v.trim()];
+    if (st) return toNumber(st.state);
+  }
+  return null;
+}
+
 // A supply sensor is one carrying the IPP/CUPS `marker_type` attribute, or
 // failing that any percentage on the printer's own device that is not an
 // obvious diagnostic. That wider net is what picks up Brother's drums and
@@ -1102,9 +1124,9 @@ function readCartridges(hass, cfg, memory) {
       : classifyKind(hay));
     const color = entry.color || detectColor(attrs.color ? `${attrs.color} ${hay}` : hay);
     const attrLow = toNumber(attrs.marker_low_level);
-    const low = toNumber(cfg.low_threshold);
+    const low = thresholdOf(hass, cfg.low_threshold);
     const threshold = low !== null ? low : Math.max(20, attrLow !== null ? attrLow : 0);
-    const full = toNumber(cfg.full_threshold);
+    const full = thresholdOf(hass, cfg.full_threshold);
     out.push({
       entity: entry.entity,
       rank,
@@ -2424,6 +2446,16 @@ class PrinterCardEditor extends HTMLElement {
     return true;
   }
 
+  // A threshold is typed as a number or as the entity holding it, and has to be
+  // written back as typed: a number stays a number so the YAML does not turn
+  // into a string, and anything else is kept verbatim.
+  _threshold(raw) {
+    const v = String(raw == null ? "" : raw).trim();
+    if (v === "") return undefined;
+    const n = toNumber(v);
+    return n !== null ? n : v;
+  }
+
   _wireTouchTracking() {
     if (this._touchWired) return;
     this._touchWired = true;
@@ -2606,7 +2638,8 @@ details .form { padding-top:10px; }
             </div>
             <div class="row">
               <label>${t(hass, "low_threshold")}</label>
-              <input type="number" min="0" max="100" step="1" data-field="low_threshold" placeholder="20" value="${cfg.low_threshold ?? ""}" />
+              <input type="text" inputmode="decimal" list="hpc-threshold-entities" data-threshold="low_threshold" placeholder="20" value="${escapeHtml(String(cfg.low_threshold ?? ""))}" />
+              <datalist id="hpc-threshold-entities">${thresholdEntityIds(hass).map((id) => `<option value="${escapeHtml(id)}"></option>`).join("")}</datalist>
             </div>
             <div class="row">
               <label>${t(hass, "printing_watts")}</label>
@@ -2639,6 +2672,9 @@ details .form { padding-top:10px; }
 
     this._root.querySelectorAll('input[type="text"][data-field]').forEach((el) => {
       el.addEventListener("change", () => this._set(el.dataset.field, el.value.trim()));
+    });
+    this._root.querySelectorAll("input[data-threshold]").forEach((el) => {
+      el.addEventListener("change", () => this._set(el.dataset.threshold, this._threshold(el.value)));
     });
     this._root.querySelectorAll('input[type="number"][data-field]').forEach((el) => {
       el.addEventListener("change", () => {

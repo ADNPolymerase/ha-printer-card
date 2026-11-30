@@ -189,6 +189,35 @@ check('low_threshold a 0 desactive l\'alerte',
   })), false);
 contains("l'alerte nomme la cartouche et son niveau", low, 'Black 18%');
 
+// A threshold may be the entity holding it, so it can be moved with a slider
+// from the dashboard instead of by editing the card (issue #5).
+const slider = (v) => ({ 'input_number.seuil': { state: String(v), attributes: {} } });
+check('low_threshold en entite: sous le seuil -> alerte',
+  /Cartridge low/.test(render('idle', { low_threshold: 'input_number.seuil' }, {
+    'sensor.printer_black_cartridge_hp_cf400x': toner(34), ...slider(40),
+  })), true);
+check('low_threshold en entite: au-dessus -> pas d\'alerte',
+  /Cartridge low/.test(render('idle', { low_threshold: 'input_number.seuil' }, {
+    'sensor.printer_black_cartridge_hp_cf400x': toner(34), ...slider(30),
+  })), false);
+check('low_threshold en entite: un zero desactive l\'alerte comme un zero ecrit',
+  /Cartridge low/.test(render('idle', { low_threshold: 'input_number.seuil' }, {
+    'sensor.printer_black_cartridge_hp_cf400x': toner(2), ...slider(0),
+  })), false);
+// Un seuil illisible ne doit pas faire disparaitre l'alerte: le defaut reprend.
+check('low_threshold en entite indisponible: retour au defaut 20',
+  /Cartridge low/.test(render('idle', { low_threshold: 'input_number.seuil' }, {
+    'sensor.printer_black_cartridge_hp_cf400x': toner(18), 'input_number.seuil': { state: 'unavailable', attributes: {} },
+  })), true);
+check('low_threshold pointant sur une entite absente: retour au defaut 20',
+  /Cartridge low/.test(render('idle', { low_threshold: 'input_number.absent' }, {
+    'sensor.printer_black_cartridge_hp_cf400x': toner(34),
+  })), false);
+check('et le seuil ecrit en clair marche toujours',
+  /Cartridge low/.test(render('idle', { low_threshold: 40 }, {
+    'sensor.printer_black_cartridge_hp_cf400x': toner(34),
+  })), true);
+
 // A percentage out of range must not draw outside the cartridge.
 const clamped = render('idle', {}, { 'sensor.printer_black_cartridge_hp_cf400x': toner(140) });
 check('niveau > 100 borne a 100', /height="34.0"/.test(clamped), true);
@@ -704,6 +733,16 @@ contains('waste_fill: plein = alerte', wasteFill, 'Wear part low');
 const wasteFillOk = renderDev('idle', { cartridges: [{ entity: 'sensor.printer_waste', kind: 'waste_fill' }] },
   { 'sensor.printer_waste': pct(12, 'Waste toner box') });
 check('waste_fill: vide = pas d\'alerte', /Wear part low/.test(wasteFillOk), false);
+// Le pendant exact: full_threshold accepte lui aussi l'entite qui le porte.
+const wasteFillEnt = renderDev('idle',
+  { cartridges: [{ entity: 'sensor.printer_waste', kind: 'waste_fill' }], full_threshold: 'input_number.plein' },
+  { 'sensor.printer_waste': pct(60, 'Waste toner box'), 'input_number.plein': { state: '50', attributes: {} } });
+contains('full_threshold en entite: au-dessus du seuil = alerte', wasteFillEnt, 'Wear part low');
+const wasteFillEntOk = renderDev('idle',
+  { cartridges: [{ entity: 'sensor.printer_waste', kind: 'waste_fill' }], full_threshold: 'input_number.plein' },
+  { 'sensor.printer_waste': pct(60, 'Waste toner box'), 'input_number.plein': { state: '80', attributes: {} } });
+check('full_threshold en entite: en dessous = pas d\'alerte', /Wear part low/.test(wasteFillEntOk), false);
+
 const wasteRemaining = renderDev('idle', {}, { 'sensor.printer_waste': pct(12, 'Waste toner box') });
 contains('par defaut un recuperateur se lit comme une capacite restante',
   wasteRemaining, 'Wear part low');
@@ -1600,6 +1639,30 @@ check('une valeur non par defaut est ecrite',
 ed2._set('low_threshold', 0);
 check('un zero explicite est conserve (et non traite comme vide)',
   ed2.events.at(-1).detail.config.low_threshold, 0);
+
+// Le champ accepte un nombre ou une entite: un champ number aurait affiche
+// vide sur une entite, puis l'aurait effacee au premier reecho.
+const edT = new Editor();
+edT.setConfig({ entity: 'sensor.printer', low_threshold: 'input_number.seuil' });
+edT.hass = makeHass('idle', { 'input_number.seuil': { state: '40', attributes: {} } });
+contains("l'editeur reaffiche un seuil donne en entite",
+  edT._root.innerHTML, 'value="input_number.seuil"');
+check("le champ du seuil n'est plus un champ number",
+  /data-field="low_threshold"/.test(edT._root.innerHTML), false);
+contains('il porte son propre marqueur', edT._root.innerHTML, 'data-threshold="low_threshold"');
+contains("et propose les entites reglables", edT._root.innerHTML, '<datalist');
+contains('dont celle-ci', edT._root.innerHTML, '<option value="input_number.seuil">');
+check("une entite non reglable n'est pas proposee",
+  /<option value="sensor\.printer">/.test(edT._root.innerHTML), false);
+
+// La saisie elle-meme: un nombre doit rester un nombre, sinon le YAML des
+// utilisateurs se remplirait de chaines a chaque passage dans l'editeur.
+check('"25" saisi devient le nombre 25', edT._threshold('25'), 25);
+check('"0" saisi reste le zero explicite', edT._threshold('0'), 0);
+check('une entite saisie est gardee telle quelle',
+  edT._threshold(' input_number.autre '), 'input_number.autre');
+check('un champ vide retire la valeur', edT._threshold(''), undefined);
+check('un espace seul aussi', edT._threshold('   '), undefined);
 
 // ── Pigment black and the shop link (forum, post 33) ──────────────
 
