@@ -1,4 +1,4 @@
-const CARD_VERSION = "1.4.0";
+const CARD_VERSION = "1.5.0";
 
 console.info(
   "%c HA-PRINTER-CARD %c v" + CARD_VERSION + " ",
@@ -52,6 +52,7 @@ const T = {
     show_supplies: "Show the cartridges",
     show_message: "Show the printer message (jam, cover open\u2026)",
     show_power: "Show the socket and its power draw",
+    alerts: "Low-supply alert", alerts_auto: "Only when the supply is not listed", alerts_always: "Always", alerts_never: "Never",
     low_threshold: "Low-cartridge threshold (%)",
     printing_watts: "Watts above which the printer counts as printing (0 = off)",
     plug_on: "On", plug_off: "Off", web_btn: "Web", print_btn: "Test print",
@@ -95,6 +96,7 @@ const T = {
     show_supplies: "Afficher les cartouches",
     show_message: "Afficher le message de l'imprimante (bourrage, capot ouvert\u2026)",
     show_power: "Afficher la prise et sa consommation",
+    alerts: "Alerte consommable bas", alerts_auto: "Seulement si le consommable n'est pas list\u00e9", alerts_always: "Toujours", alerts_never: "Jamais",
     low_threshold: "Seuil de cartouche basse (%)",
     printing_watts: "Watts au-del\u00e0 desquels l'imprimante imprime (0 = d\u00e9sactiv\u00e9)",
     plug_on: "Allumer", plug_off: "\u00c9teindre", web_btn: "Web", print_btn: "Test",
@@ -138,6 +140,7 @@ const T = {
     show_supplies: "Patronen anzeigen",
     show_message: "Druckermeldung anzeigen (Papierstau, Klappe offen\u2026)",
     show_power: "Steckdose und Verbrauch anzeigen",
+    alerts: "Warnung bei niedrigem F\u00fcllstand", alerts_auto: "Nur wenn das Verbrauchsmaterial nicht aufgef\u00fchrt ist", alerts_always: "Immer", alerts_never: "Nie",
     low_threshold: "Schwelle f\u00fcr niedrigen F\u00fcllstand (%)",
     printing_watts: "Watt, ab denen der Drucker als druckend gilt (0 = aus)",
     plug_on: "Ein", plug_off: "Aus", web_btn: "Web", print_btn: "Testdruck",
@@ -181,6 +184,7 @@ const T = {
     show_supplies: "Mostrar los cartuchos",
     show_message: "Mostrar el mensaje de la impresora (atasco, tapa abierta\u2026)",
     show_power: "Mostrar el enchufe y su consumo",
+    alerts: "Aviso de consumible bajo", alerts_auto: "Solo si el consumible no aparece en la lista", alerts_always: "Siempre", alerts_never: "Nunca",
     low_threshold: "Umbral de cartucho bajo (%)",
     printing_watts: "Vatios a partir de los cuales se considera que imprime (0 = desactivado)",
     plug_on: "Encender", plug_off: "Apagar", web_btn: "Web", print_btn: "Prueba",
@@ -224,6 +228,7 @@ const T = {
     show_supplies: "Mostra le cartucce",
     show_message: "Mostra il messaggio della stampante (inceppamento, coperchio aperto\u2026)",
     show_power: "Mostra la presa e il suo consumo",
+    alerts: "Avviso di consumabile in esaurimento", alerts_auto: "Solo se il consumabile non \u00e8 elencato", alerts_always: "Sempre", alerts_never: "Mai",
     low_threshold: "Soglia di cartuccia scarica (%)",
     printing_watts: "Watt oltre i quali la stampante risulta in stampa (0 = disattivato)",
     plug_on: "Accendi", plug_off: "Spegni", web_btn: "Web", print_btn: "Prova",
@@ -267,6 +272,7 @@ const T = {
     show_supplies: "Cartridges tonen",
     show_message: "Printerbericht tonen (papierstoring, klep open\u2026)",
     show_power: "Stopcontact en verbruik tonen",
+    alerts: "Waarschuwing bijna leeg", alerts_auto: "Alleen als het verbruiksartikel niet in de lijst staat", alerts_always: "Altijd", alerts_never: "Nooit",
     low_threshold: "Drempel voor bijna lege cartridge (%)",
     printing_watts: "Watt waarboven de printer als afdrukkend telt (0 = uit)",
     plug_on: "Aan", plug_off: "Uit", web_btn: "Web", print_btn: "Testafdruk",
@@ -310,6 +316,7 @@ const T = {
     show_supplies: "Mostrar os cartuchos",
     show_message: "Mostrar a mensagem da impressora (encravamento, tampa aberta\u2026)",
     show_power: "Mostrar a tomada e o seu consumo",
+    alerts: "Aviso de consum\u00edvel quase no fim", alerts_auto: "Apenas se o consum\u00edvel n\u00e3o estiver na lista", alerts_always: "Sempre", alerts_never: "Nunca",
     low_threshold: "Limiar de cartucho baixo (%)",
     printing_watts: "Watts acima dos quais a impressora conta como a imprimir (0 = desligado)",
     plug_on: "Ligar", plug_off: "Desligar", web_btn: "Web", print_btn: "Teste",
@@ -353,6 +360,7 @@ const T = {
     show_supplies: "Visa patronerna",
     show_message: "Visa skrivarens meddelande (pappersstopp, lucka \u00f6ppen\u2026)",
     show_power: "Visa uttaget och dess f\u00f6rbrukning",
+    alerts: "Varning f\u00f6r l\u00e5g niv\u00e5", alerts_auto: "Bara om f\u00f6rbrukningsmaterialet inte listas", alerts_always: "Alltid", alerts_never: "Aldrig",
     low_threshold: "Gr\u00e4ns f\u00f6r l\u00e5g patron (%)",
     printing_watts: "Watt \u00f6ver vilka skrivaren r\u00e4knas som utskrivande (0 = av)",
     plug_on: "P\u00e5", plug_off: "Av", web_btn: "Webb", print_btn: "Testutskrift",
@@ -396,6 +404,7 @@ const T = {
     show_supplies: "Vis patronene",
     show_message: "Vis skriverens melding (papirstopp, deksel \u00e5pent\u2026)",
     show_power: "Vis stikkontakten og forbruket",
+    alerts: "Varsel om lavt niv\u00e5", alerts_auto: "Bare hvis forbruksmateriellet ikke er listet", alerts_always: "Alltid", alerts_never: "Aldri",
     low_threshold: "Grense for lav patron (%)",
     printing_watts: "Watt over dette regnes skriveren som utskrivende (0 = av)",
     plug_on: "P\u00e5", plug_off: "Av", web_btn: "Web", print_btn: "Testutskrift",
@@ -439,6 +448,7 @@ const T = {
     show_supplies: "Vis patronerne",
     show_message: "Vis printerens meddelelse (papirstop, l\u00e5ge \u00e5ben\u2026)",
     show_power: "Vis stikkontakten og forbruget",
+    alerts: "Advarsel om lavt niveau", alerts_auto: "Kun hvis forbrugsstoffet ikke er p\u00e5 listen", alerts_always: "Altid", alerts_never: "Aldrig",
     low_threshold: "Gr\u00e6nse for lav patron (%)",
     printing_watts: "Watt over hvilke printeren t\u00e6ller som udskrivende (0 = fra)",
     plug_on: "T\u00e6nd", plug_off: "Sluk", web_btn: "Web", print_btn: "Testudskrift",
@@ -482,6 +492,7 @@ const T = {
     show_supplies: "Poka\u017c kartrid\u017ce",
     show_message: "Poka\u017c komunikat drukarki (zaci\u0119cie, otwarta pokrywa\u2026)",
     show_power: "Poka\u017c gniazdko i jego pob\u00f3r",
+    alerts: "Ostrze\u017cenie o niskim poziomie", alerts_auto: "Tylko gdy materia\u0142 nie jest na li\u015bcie", alerts_always: "Zawsze", alerts_never: "Nigdy",
     low_threshold: "Pr\u00f3g niskiego poziomu (%)",
     printing_watts: "Waty, powy\u017cej kt\u00f3rych drukarka liczy si\u0119 jako drukuj\u0105ca (0 = wy\u0142\u0105czone)",
     plug_on: "W\u0142\u0105cz", plug_off: "Wy\u0142\u0105cz", web_btn: "WWW", print_btn: "Wydruk testowy",
@@ -525,6 +536,7 @@ const T = {
     show_supplies: "\u041f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0442\u044c \u043a\u0430\u0440\u0442\u0440\u0438\u0434\u0436\u0438",
     show_message: "\u041f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0442\u044c \u0441\u043e\u043e\u0431\u0449\u0435\u043d\u0438\u0435 \u043f\u0440\u0438\u043d\u0442\u0435\u0440\u0430 (\u0437\u0430\u043c\u044f\u0442\u0438\u0435, \u043e\u0442\u043a\u0440\u044b\u0442\u0430 \u043a\u0440\u044b\u0448\u043a\u0430\u2026)",
     show_power: "\u041f\u043e\u043a\u0430\u0437\u044b\u0432\u0430\u0442\u044c \u0440\u043e\u0437\u0435\u0442\u043a\u0443 \u0438 \u0435\u0451 \u043f\u043e\u0442\u0440\u0435\u0431\u043b\u0435\u043d\u0438\u0435",
+    alerts: "\u041f\u0440\u0435\u0434\u0443\u043f\u0440\u0435\u0436\u0434\u0435\u043d\u0438\u0435 \u043e \u043d\u0438\u0437\u043a\u043e\u043c \u0443\u0440\u043e\u0432\u043d\u0435", alerts_auto: "\u0422\u043e\u043b\u044c\u043a\u043e \u0435\u0441\u043b\u0438 \u0440\u0430\u0441\u0445\u043e\u0434\u043d\u0438\u043a \u043d\u0435 \u0432 \u0441\u043f\u0438\u0441\u043a\u0435", alerts_always: "\u0412\u0441\u0435\u0433\u0434\u0430", alerts_never: "\u041d\u0438\u043a\u043e\u0433\u0434\u0430",
     low_threshold: "\u041f\u043e\u0440\u043e\u0433 \u043d\u0438\u0437\u043a\u043e\u0433\u043e \u0443\u0440\u043e\u0432\u043d\u044f (%)",
     printing_watts: "\u0412\u0430\u0442\u0442\u044b, \u0432\u044b\u0448\u0435 \u043a\u043e\u0442\u043e\u0440\u044b\u0445 \u043f\u0440\u0438\u043d\u0442\u0435\u0440 \u0441\u0447\u0438\u0442\u0430\u0435\u0442\u0441\u044f \u043f\u0435\u0447\u0430\u0442\u0430\u044e\u0449\u0438\u043c (0 = \u0432\u044b\u043a\u043b.)",
     plug_on: "\u0412\u043a\u043b.", plug_off: "\u0412\u044b\u043a\u043b.", web_btn: "\u0412\u0435\u0431", print_btn: "\u0422\u0435\u0441\u0442 \u043f\u0435\u0447\u0430\u0442\u0438",
@@ -568,6 +580,7 @@ const T = {
     show_supplies: "\u663e\u793a\u58a8\u76d2",
     show_message: "\u663e\u793a\u6253\u5370\u673a\u6d88\u606f\uff08\u5361\u7eb8\u3001\u673a\u76d6\u6253\u5f00\u2026\uff09",
     show_power: "\u663e\u793a\u63d2\u5ea7\u53ca\u5176\u529f\u8017",
+    alerts: "\u8017\u6750\u4e0d\u8db3\u63d0\u793a", alerts_auto: "\u4ec5\u5728\u672a\u5217\u51fa\u8017\u6750\u65f6", alerts_always: "\u59cb\u7ec8", alerts_never: "\u4ece\u4e0d",
     low_threshold: "\u58a8\u76d2\u4e0d\u8db3\u9608\u503c\uff08%\uff09",
     printing_watts: "\u8d85\u8fc7\u8be5\u74e6\u6570\u5373\u89c6\u4e3a\u6b63\u5728\u6253\u5370\uff080 = \u5173\u95ed\uff09",
     plug_on: "\u5f00\u542f", plug_off: "\u5173\u95ed", web_btn: "\u7f51\u9875", print_btn: "\u6d4b\u8bd5\u6253\u5370",
@@ -587,6 +600,21 @@ function lang(hass) {
 function t(hass, key) {
   const l = lang(hass);
   return (T[l] && T[l][key]) || T.en[key] || key;
+}
+
+// French puts a space before a colon and the other languages do not. The space
+// is a non-breaking one, or the colon ends up alone at the start of a line.
+function colon(hass) {
+  return lang(hass) === "fr" ? "\u00a0: " : ": ";
+}
+
+// A swatch lands in a style attribute and in SVG fill attributes. It comes
+// from the card's own table, from an rgb_color attribute built out of bounded
+// numbers, or from the configuration, where `var(--x)` passes a prefix test
+// that says nothing about the rest. Keep what a colour is made of and drop
+// what could close the attribute or append a second property.
+function cssColor(v) {
+  return escapeHtml(String(v === undefined || v === null ? "" : v).replace(/[^#\w(),.%\- ]/g, "").slice(0, 64));
 }
 
 // Each language names itself, so the list needs no translating.
@@ -1136,9 +1164,9 @@ function readCartridges(hass, cfg, memory) {
       at,
       kind,
       color,
-      swatch: (color === "other" && Array.isArray(attrs.rgb_color) && attrs.rgb_color.length === 3
+      swatch: cssColor((color === "other" && Array.isArray(attrs.rgb_color) && attrs.rgb_color.length === 3
         ? `rgb(${attrs.rgb_color.map((n) => Math.max(0, Math.min(255, Number(n) || 0))).join(",")})`
-        : COLOR_SWATCH[color]) || (entry.color && /^#|^rgb|^var\(/.test(entry.color) ? entry.color : COLOR_SWATCH.other),
+        : COLOR_SWATCH[color]) || (entry.color && /^#|^rgb|^var\(/.test(entry.color) ? entry.color : COLOR_SWATCH.other)),
       bands: color === "color" ? TRI_BANDS.map((c) => COLOR_SWATCH[c]) : null,
       name: entry.name || null,
       // The integration said what this is, so "other" is an answer and not a
@@ -2114,7 +2142,7 @@ class PrinterCard extends HTMLElement {
     // its own: both belong top right, and the corner is one absolutely
     // positioned cluster that the compact and header layouts already move.
     const basket = shop ? `<a class="shop" href="${escapeHtml(shop.url)}" target="_blank" rel="noopener noreferrer"
-          title="${escapeHtml(shop.who ? `${t(hass, "shop_tip")} : ${shop.who}` : t(hass, "shop_tip"))}"><ha-icon icon="mdi:cart-outline"></ha-icon></a>` : "";
+          title="${escapeHtml(shop.who ? `${t(hass, "shop_tip")}${colon(hass)}${shop.who}` : t(hass, "shop_tip"))}"><ha-icon icon="mdi:cart-outline"></ha-icon></a>` : "";
     const socket = showPower ? `<span class="pw${clk} ${plugOn ? "on" : ""}"${ent(cfg.power_entity || cfg.plug_entity)}>
           ${plugOn !== null ? `<ha-icon icon="${plugOn ? "mdi:power-plug" : "mdi:power-plug-off"}"></ha-icon>` : ""}
           ${watts !== null ? `${watts.toFixed(watts >= 100 ? 0 : 1)} W` : ""}
@@ -2141,6 +2169,17 @@ class PrinterCard extends HTMLElement {
             <span class="pval">${c.level === null ? "?" : Math.round(c.level)}%</span>
             <i style="width:${Math.max(0, Math.min(100, c.level === null ? 0 : c.level)) * 0.42}px"></i>
           </span>`).join("")}</div>`;
+
+    // A supply that runs low already says so where it is listed: the bar wears
+    // a `low` class and the cartridge a dot, both beside its name and level. An
+    // alert line then says it a second time, and one line per supply turns that
+    // into four. Under `auto` the line is kept where it is the only mention,
+    // which for inks means cartridges drawn inside the printer. A wear part is
+    // only ever drawn in its own list, so there `auto` always stands down and
+    // `always` is what brings the line back.
+    const alertMode = cfg.alerts || "auto";
+    const sayLowInks = alertMode === "always" || (alertMode !== "never" && cartMarkup === "");
+    const sayLowParts = alertMode === "always";
 
     // Every row says what it counts. The label used to be dropped on a machine
     // that only prints, on the grounds that a printer obviously prints, but
@@ -2236,6 +2275,13 @@ ha-card.compact .bottom { align-items:center; flex:1; }
 .xval { font-weight:500; color:var(--primary-text-color); flex:none; }
 .alert { display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--warning-color, #ff9800); }
 .alert ha-icon { --mdc-icon-size:17px; }
+.alert b { font-weight:600; }
+/* The ink name wears its own colour, pulled toward the theme's text colour so
+   that it stays readable both ways: raw yellow on white is 1.7:1 and raw black
+   on a dark card 1.1:1. At 45 % the weakest of the seventeen tints still
+   clears 4.5:1 in both themes, and they remain told apart. A browser without
+   color-mix() ignores the line and the name keeps the warning colour. */
+.alert .ink { color:color-mix(in srgb, var(--pc-ink) 45%, var(--primary-text-color)); }
 .corner { position:absolute; top:10px; right:12px; display:flex; flex-direction:column; align-items:flex-end; gap:6px; font-size:12px; color:var(--secondary-text-color); z-index:2; }
 .corner ha-icon { --mdc-icon-size:16px; }
 .corner .pw { display:flex; align-items:center; gap:5px; }
@@ -2340,10 +2386,8 @@ svg .clickable { cursor:pointer; }
           </div>
           <div class="actions">${buttons}</div>
         </div>`}
-        ${lows.length ? `<div class="alert"><ha-icon icon="mdi:alert-outline"></ha-icon><span>${t(hass, "alert_low")} : ${lows
-            .map((c) => `${escapeHtml(c.label)} ${Math.round(c.level)}%`).join(", ")}</span></div>` : ""}
-        ${lowParts.length ? `<div class="alert"><ha-icon icon="mdi:wrench-outline"></ha-icon><span>${t(hass, "alert_part")} : ${lowParts
-            .map((c) => `${escapeHtml(c.label)} ${Math.round(c.level)}%`).join(", ")}</span></div>` : ""}
+        ${(sayLowInks ? lows : []).map((c) => `<div class="alert"><ha-icon icon="mdi:alert-outline"></ha-icon><span>${t(hass, "alert_low")}${colon(hass)}<b class="ink" style="--pc-ink:${c.swatch}">${escapeHtml(c.label)}</b> ${Math.round(c.level)}%</span></div>`).join("")}
+        ${(sayLowParts ? lowParts : []).map((c) => `<div class="alert"><ha-icon icon="mdi:wrench-outline"></ha-icon><span>${t(hass, "alert_part")}${colon(hass)}<b>${escapeHtml(c.label)}</b> ${Math.round(c.level)}%</span></div>`).join("")}
         ${cartMarkup}
         ${partsMarkup}
         ${countersMarkup}
@@ -2586,6 +2630,14 @@ details .form { padding-top:10px; }
               </select>
             </div>
             <div class="row">
+              <label>${t(hass, "alerts")}</label>
+              <select data-field="alerts">
+                ${["auto", "always", "never"]
+                  .map((v) => `<option value="${v}" ${(cfg.alerts || "auto") === v ? "selected" : ""}>${t(hass, "alerts_" + v)}</option>`)
+                  .join("")}
+              </select>
+            </div>
+            <div class="row">
               <label>${t(hass, "counters_align")}</label>
               <select data-field="counters_align">
                 ${["left", "center"]
@@ -2687,7 +2739,7 @@ details .form { padding-top:10px; }
         const field = el.dataset.field;
         // Every select has a default -- only store the key when it differs,
         // so the YAML stays as short as what the user actually chose.
-        const dflt = { printer_type: "mfp", cartridge_style: "cartridges", language: "auto", cartridge_rows: "auto", cartridge_order: "color", counters_align: "left", name_position: "below", compact: "off" }[field];
+        const dflt = { printer_type: "mfp", cartridge_style: "cartridges", language: "auto", cartridge_rows: "auto", cartridge_order: "color", counters_align: "left", name_position: "below", compact: "off", alerts: "auto" }[field];
         // compact predates its two extra choices: keep writing true for the
         // icon layout so a card saved by an older editor still reads the same.
         if (field === "compact") return this._set(field, el.value === "off" ? undefined : el.value === "icon" ? true : el.value);

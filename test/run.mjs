@@ -23,6 +23,12 @@ const Editor = registry.get('ha-printer-card-editor');
 
 const URI = 'ipp://192.168.0.128:631/ipp/print,ipps://192.168.0.128:443/ipp/print';
 
+// `.alert` lines only: the stylesheet names the same CSS variables and would
+// answer tests that mean to look at the markup.
+function alertsOf(html) {
+  return (html.match(/<div class="alert">[\s\S]*?<\/div>/g) || []).join('');
+}
+
 function toner(level, extra = {}) {
   return {
     state: String(level),
@@ -167,54 +173,124 @@ contains('liste explicite: libelle force', manual, 'Bac 5');
 check('liste explicite: la detection auto est ignoree', (manual.match(/class="cart /g) || []).length, 2);
 
 // ── Low-cartridge threshold ──────────────────────────────────────────────────
+// `alerts: always` keeps the alert line while the cartridges are listed too.
+// What follows is about the threshold and about the line itself, not about when
+// the line is worth showing, and the default now hides it as a repetition. The
+// cases that expect no alert ask for it as well, or they would pass for the
+// wrong reason.
+const ALERTS = { alerts: 'always' };
 // marker_low_level is 3 % on this HP: waiting for it means waiting for the
 // print to come out streaked. The card's own floor is 20 %.
 
-const low = render('idle', {}, { 'sensor.printer_black_cartridge_hp_cf400x': toner(18) });
+const low = render('idle', ALERTS, { 'sensor.printer_black_cartridge_hp_cf400x': toner(18) });
 contains('sous 20 % -> alerte', low, 'Cartridge low');
 contains("sous 20 % -> pastille sur la cartouche", low, 'class="lowdot"');
 check('au-dessus de 20 % -> pas d\'alerte',
-  /Cartridge low/.test(render('idle', {}, { 'sensor.printer_black_cartridge_hp_cf400x': toner(34) })), false);
+  /Cartridge low/.test(render('idle', ALERTS, { 'sensor.printer_black_cartridge_hp_cf400x': toner(34) })), false);
 check('un marker_low_level plus haut que 20 gagne',
-  /Cartridge low/.test(render('idle', {}, {
+  /Cartridge low/.test(render('idle', ALERTS, {
     'sensor.printer_black_cartridge_hp_cf400x': toner(30, { marker_low_level: 40 }),
   })), true);
 check('low_threshold explicite gagne sur tout',
-  /Cartridge low/.test(render('idle', { low_threshold: 40 }, {
+  /Cartridge low/.test(render('idle', { ...ALERTS, low_threshold: 40 }, {
     'sensor.printer_black_cartridge_hp_cf400x': toner(34, { marker_low_level: 60 }),
   })), true);
 check('low_threshold a 0 desactive l\'alerte',
-  /Cartridge low/.test(render('idle', { low_threshold: 0 }, {
+  /Cartridge low/.test(render('idle', { ...ALERTS, low_threshold: 0 }, {
     'sensor.printer_black_cartridge_hp_cf400x': toner(2),
   })), false);
-contains("l'alerte nomme la cartouche et son niveau", low, 'Black 18%');
+contains("l'alerte nomme la cartouche et son niveau", low, '>Black</b> 18%');
+
+// ── Low-supply alert: one line per supply, the name in its ink ───────────────
+// Two low cartridges on one line stop being readable, and only the card can
+// colour a single word: from the outside, card_mod reaches the whole line
+// (issue #6).
+const deuxBas = render('idle', ALERTS, {
+  'sensor.printer_black_cartridge_hp_cf400x':   toner(16),
+  'sensor.printer_magenta_cartridge_hp_cf403x': toner(12),
+});
+check('deux cartouches basses -> deux alertes',
+  (deuxBas.match(/mdi:alert-outline/g) || []).length, 2);
+contains('chaque alerte repete le libelle', deuxBas, '>Black</b> 16%');
+contains('et nomme la seconde sur sa propre ligne', deuxBas, '>Magenta</b> 12%');
+check('une seule cartouche basse -> une seule alerte',
+  (low.match(/mdi:alert-outline/g) || []).length, 1);
+contains('le nom porte la couleur de son encre', deuxBas, '--pc-ink:#26292e');
+contains('et le magenta la sienne', deuxBas, '--pc-ink:#d6006e');
+// La couleur est tiree vers la couleur du texte du theme, sinon le jaune est
+// illisible sur blanc (1,7:1) et le noir sur une carte sombre (1,1:1).
+contains('la couleur est accordee au theme', deuxBas,
+  'color-mix(in srgb, var(--pc-ink) 45%, var(--primary-text-color))');
+// L'espace avant les deux-points est une regle francaise, pas anglaise.
+contains('en anglais, pas d\'espace avant les deux-points', low, 'Cartridge low: ');
+check("et pas d'espace fin non plus", /Cartridge low\u00a0?:? :/.test(low), false);
+contains('en francais, une espace insecable',
+  render('idle', { ...ALERTS, language: 'fr' }, { 'sensor.printer_black_cartridge_hp_cf400x': toner(18) }),
+  'Cartouche presque vide\u00a0: ');
+// Une couleur ecrite dans la configuration passe un test de prefixe qui ne dit
+// rien du reste. Elle part dans un attribut style et dans des attributs fill:
+// elle ne doit pouvoir ni les fermer ni ajouter une seconde propriete.
+const swatchVicieux = render('idle', {
+  ...ALERTS,
+  cartridges: [{ entity: 'sensor.printer_black_cartridge_hp_cf400x', color: 'var(--x)" onload="x' }],
+}, { 'sensor.printer_black_cartridge_hp_cf400x': toner(5) });
+check('un swatch de config ne peut pas fermer son attribut',
+  /onload="/.test(swatchVicieux), false);
+check('le point-virgule et les deux-points sont retires',
+  /--pc-ink:var\(--x\) onloadx"/.test(swatchVicieux), true);
+// Le filtre est pose a la source, donc le fill du SVG en profite aussi.
+check('et le fill du SVG recoit le meme swatch filtre',
+  /fill="var\(--x\) onloadx"/.test(swatchVicieux), true);
+
+// One line per supply made the repetition plain: the row beside it already
+// carries the same name and the same level. `auto`, the default, keeps the line
+// only where nothing else says it.
+const basListe = render('idle', {}, { 'sensor.printer_black_cartridge_hp_cf400x': toner(18) });
+check("auto: pas d'alerte quand la cartouche est listee",
+  /Cartridge low/.test(basListe), false);
+check('auto: la cartouche listee dit quand meme qu\'elle est basse',
+  /class="lowdot"/.test(basListe), true);
+check("auto: dans l'imprimante, l'alerte est la seule mention et reste",
+  /Cartridge low/.test(render('idle', { cartridge_style: 'inside' },
+    { 'sensor.printer_black_cartridge_hp_cf400x': toner(18) })), true);
+check("toujours: l'alerte s'affiche malgre la liste",
+  /Cartridge low/.test(render('idle', { alerts: 'always' },
+    { 'sensor.printer_black_cartridge_hp_cf400x': toner(18) })), true);
+check("jamais: pas d'alerte meme dans l'imprimante",
+  /Cartridge low/.test(render('idle', { alerts: 'never', cartridge_style: 'inside' },
+    { 'sensor.printer_black_cartridge_hp_cf400x': toner(18) })), false);
+// Une valeur inconnue ne doit pas effacer l'alerte en silence: elle retombe
+// sur le comportement par defaut.
+check("une valeur inconnue se lit comme auto",
+  /Cartridge low/.test(render('idle', { alerts: 'nimporte', cartridge_style: 'inside' },
+    { 'sensor.printer_black_cartridge_hp_cf400x': toner(18) })), true);
 
 // A threshold may be the entity holding it, so it can be moved with a slider
 // from the dashboard instead of by editing the card (issue #5).
 const slider = (v) => ({ 'input_number.seuil': { state: String(v), attributes: {} } });
 check('low_threshold en entite: sous le seuil -> alerte',
-  /Cartridge low/.test(render('idle', { low_threshold: 'input_number.seuil' }, {
+  /Cartridge low/.test(render('idle', { ...ALERTS, low_threshold: 'input_number.seuil' }, {
     'sensor.printer_black_cartridge_hp_cf400x': toner(34), ...slider(40),
   })), true);
 check('low_threshold en entite: au-dessus -> pas d\'alerte',
-  /Cartridge low/.test(render('idle', { low_threshold: 'input_number.seuil' }, {
+  /Cartridge low/.test(render('idle', { ...ALERTS, low_threshold: 'input_number.seuil' }, {
     'sensor.printer_black_cartridge_hp_cf400x': toner(34), ...slider(30),
   })), false);
 check('low_threshold en entite: un zero desactive l\'alerte comme un zero ecrit',
-  /Cartridge low/.test(render('idle', { low_threshold: 'input_number.seuil' }, {
+  /Cartridge low/.test(render('idle', { ...ALERTS, low_threshold: 'input_number.seuil' }, {
     'sensor.printer_black_cartridge_hp_cf400x': toner(2), ...slider(0),
   })), false);
 // Un seuil illisible ne doit pas faire disparaitre l'alerte: le defaut reprend.
 check('low_threshold en entite indisponible: retour au defaut 20',
-  /Cartridge low/.test(render('idle', { low_threshold: 'input_number.seuil' }, {
+  /Cartridge low/.test(render('idle', { ...ALERTS, low_threshold: 'input_number.seuil' }, {
     'sensor.printer_black_cartridge_hp_cf400x': toner(18), 'input_number.seuil': { state: 'unavailable', attributes: {} },
   })), true);
 check('low_threshold pointant sur une entite absente: retour au defaut 20',
-  /Cartridge low/.test(render('idle', { low_threshold: 'input_number.absent' }, {
+  /Cartridge low/.test(render('idle', { ...ALERTS, low_threshold: 'input_number.absent' }, {
     'sensor.printer_black_cartridge_hp_cf400x': toner(34),
   })), false);
 check('et le seuil ecrit en clair marche toujours',
-  /Cartridge low/.test(render('idle', { low_threshold: 40 }, {
+  /Cartridge low/.test(render('idle', { ...ALERTS, low_threshold: 40 }, {
     'sensor.printer_black_cartridge_hp_cf400x': toner(34),
   })), true);
 
@@ -719,31 +795,42 @@ check('et garde ce que l\'imprimante appelle la cartouche',
 
 check('show_parts: false masque les pieces',
   /class="part /.test(renderDev('idle', { show_parts: false }, BROTHER)), false);
-const lowPart = renderDev('idle', {}, { 'sensor.printer_fuser_remaining_life': pct(8, 'Fuser remaining lifetime') });
+const lowPart = renderDev('idle', ALERTS, { 'sensor.printer_fuser_remaining_life': pct(8, 'Fuser remaining lifetime') });
 contains('une piece en fin de vie a sa propre alerte', lowPart, 'Wear part low');
-contains('l\'alerte piece nomme la piece', lowPart, 'Fuser 8%');
+contains('l\'alerte piece nomme la piece', lowPart, '>Fuser</b> 8%');
+check('mais une piece n\'a pas de couleur d\'encre',
+  /--pc-ink:/.test(alertsOf(lowPart)), false);
 check('une piece basse ne declenche pas l\'alerte cartouche',
   /Cartridge low/.test(lowPart), false);
+// Rien ne dessine les pieces ailleurs que dans leur liste, donc en auto leur
+// alerte repete toujours ce qui est deja ecrit juste a cote.
+const FOUR_BAS = { 'sensor.printer_fuser_remaining_life': pct(8, 'Fuser remaining lifetime') };
+check("auto: la piece basse n'a pas d'alerte, sa ligne le dit deja",
+  /Wear part low/.test(renderDev('idle', {}, FOUR_BAS)), false);
+check('auto: la ligne de la piece la marque basse',
+  /class="part[^"]*low"/.test(renderDev('idle', {}, FOUR_BAS)), true);
+check("jamais: la piece n'a pas d'alerte non plus",
+  /Wear part low/.test(renderDev('idle', { alerts: 'never' }, FOUR_BAS)), false);
 
 // A receptacle that fills up is in trouble when it runs high, not low. There
 // is no way to tell the two conventions apart from the data, so it is opt-in.
-const wasteFill = renderDev('idle', { cartridges: [{ entity: 'sensor.printer_waste', kind: 'waste_fill' }] },
+const wasteFill = renderDev('idle', { ...ALERTS, cartridges: [{ entity: 'sensor.printer_waste', kind: 'waste_fill' }] },
   { 'sensor.printer_waste': pct(95, 'Waste toner box') });
 contains('waste_fill: plein = alerte', wasteFill, 'Wear part low');
-const wasteFillOk = renderDev('idle', { cartridges: [{ entity: 'sensor.printer_waste', kind: 'waste_fill' }] },
+const wasteFillOk = renderDev('idle', { ...ALERTS, cartridges: [{ entity: 'sensor.printer_waste', kind: 'waste_fill' }] },
   { 'sensor.printer_waste': pct(12, 'Waste toner box') });
 check('waste_fill: vide = pas d\'alerte', /Wear part low/.test(wasteFillOk), false);
 // Le pendant exact: full_threshold accepte lui aussi l'entite qui le porte.
 const wasteFillEnt = renderDev('idle',
-  { cartridges: [{ entity: 'sensor.printer_waste', kind: 'waste_fill' }], full_threshold: 'input_number.plein' },
+  { ...ALERTS, cartridges: [{ entity: 'sensor.printer_waste', kind: 'waste_fill' }], full_threshold: 'input_number.plein' },
   { 'sensor.printer_waste': pct(60, 'Waste toner box'), 'input_number.plein': { state: '50', attributes: {} } });
 contains('full_threshold en entite: au-dessus du seuil = alerte', wasteFillEnt, 'Wear part low');
 const wasteFillEntOk = renderDev('idle',
-  { cartridges: [{ entity: 'sensor.printer_waste', kind: 'waste_fill' }], full_threshold: 'input_number.plein' },
+  { ...ALERTS, cartridges: [{ entity: 'sensor.printer_waste', kind: 'waste_fill' }], full_threshold: 'input_number.plein' },
   { 'sensor.printer_waste': pct(60, 'Waste toner box'), 'input_number.plein': { state: '80', attributes: {} } });
 check('full_threshold en entite: en dessous = pas d\'alerte', /Wear part low/.test(wasteFillEntOk), false);
 
-const wasteRemaining = renderDev('idle', {}, { 'sensor.printer_waste': pct(12, 'Waste toner box') });
+const wasteRemaining = renderDev('idle', ALERTS, { 'sensor.printer_waste': pct(12, 'Waste toner box') });
 contains('par defaut un recuperateur se lit comme une capacite restante',
   wasteRemaining, 'Wear part low');
 
@@ -1132,6 +1219,15 @@ contains('editeur: les trois dispositions sont proposees', edSide, 'value="side"
 check('editeur: side est preselectionne', /value="side" selected/.test(edSide), true);
 check('editeur: true preselectionne l\'icone', /value="icon" selected/.test(editorHtml({ compact: true })), true);
 check('editeur: sans option, c\'est la carte pleine', /value="off" selected/.test(editorHtml({})), true);
+
+// L'alerte consommable bas se regle au meme endroit, et auto est le defaut.
+const edAlertes = editorHtml({});
+for (const v of ['auto', 'always', 'never']) {
+  contains('editeur: alerte ' + v + ' proposee', edAlertes, 'value="' + v + '"');
+}
+check('editeur: auto est preselectionne', /value="auto" selected/.test(edAlertes), true);
+check('editeur: jamais est preselectionne quand il est ecrit',
+  /value="never" selected/.test(editorHtml({ alerts: 'never' })), true);
 
 // ── #4: relief on the drawings ───────────────────────────────────────────────
 // Also asked for on #4: the four machines were flat fills next to a card that
@@ -1734,7 +1830,7 @@ contains('le panier ne rend pas la main a la page ouverte',
 // Le mot est deja dans le libelle du survol, l'y remettre donne
 // "Commander des cartouches : Cartouches Canon", qui se lit mal.
 contains('le survol nomme la machine, pas la recherche',
-  panier({ shop_url: BOUTIQUE }), 'title="Order cartridges : Canon TS8050 series"');
+  panier({ shop_url: BOUTIQUE }), 'title="Order cartridges: Canon TS8050 series"');
 
 // La correction demandee sur le fil: une cartouche garde son historique.
 {
