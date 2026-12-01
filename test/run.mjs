@@ -221,6 +221,16 @@ contains('et le magenta la sienne', deuxBas, '--pc-ink:#d6006e');
 // illisible sur blanc (1,7:1) et le noir sur une carte sombre (1,1:1).
 contains('la couleur est accordee au theme', deuxBas,
   'color-mix(in srgb, var(--pc-ink) 45%, var(--primary-text-color))');
+// Le niveau appartient au nom: colorer l'un en laissant l'autre en orange
+// coupait la paire en deux (issue #7). Un seul element porte les deux.
+contains("le niveau est dans l'element colore, pas apres", deuxBas,
+  '<span class="ink" style="--pc-ink:#26292e"><b>Black</b> 16%</span>');
+// Le gras reste sur le nom seul: le niveau est colore, pas mis en gras.
+check('le niveau n\'est pas en gras', /<b>Black<\/b> 16%/.test(deuxBas), true);
+// L'avertissement reste lisible comme tel: les mots et l'icone gardent la
+// couleur d'alerte, seule la paire nom + niveau passe a l'encre.
+check('les mots avant les deux-points restent hors de l\'encre',
+  /Cartridge low: <span class="ink"/.test(deuxBas), true);
 // L'espace avant les deux-points est une regle francaise, pas anglaise.
 contains('en anglais, pas d\'espace avant les deux-points', low, 'Cartridge low: ');
 check("et pas d'espace fin non plus", /Cartridge low\u00a0?:? :/.test(low), false);

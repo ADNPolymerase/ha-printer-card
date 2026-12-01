@@ -1,4 +1,4 @@
-const CARD_VERSION = "1.5.0";
+const CARD_VERSION = "1.5.1";
 
 console.info(
   "%c HA-PRINTER-CARD %c v" + CARD_VERSION + " ",
@@ -2276,11 +2276,14 @@ ha-card.compact .bottom { align-items:center; flex:1; }
 .alert { display:flex; align-items:center; gap:6px; font-size:12.5px; color:var(--warning-color, #ff9800); }
 .alert ha-icon { --mdc-icon-size:17px; }
 .alert b { font-weight:600; }
-/* The ink name wears its own colour, pulled toward the theme's text colour so
-   that it stays readable both ways: raw yellow on white is 1.7:1 and raw black
-   on a dark card 1.1:1. At 45 % the weakest of the seventeen tints still
-   clears 4.5:1 in both themes, and they remain told apart. A browser without
-   color-mix() ignores the line and the name keeps the warning colour. */
+/* The ink name and its level wear the ink's own colour, pulled toward the
+   theme's text colour so that they stay readable both ways: raw yellow on white
+   is 1.7:1 and raw black on a dark card 1.1:1. At 45 % the weakest of the
+   seventeen tints still clears 4.5:1 in both themes, and they remain told
+   apart. Name and level are one span, so the level cannot be left behind in the
+   warning colour while the name is coloured (issue #7). The warning itself is
+   still carried by the icon and the words before the colon. A browser without
+   color-mix() ignores the line and both keep the warning colour. */
 .alert .ink { color:color-mix(in srgb, var(--pc-ink) 45%, var(--primary-text-color)); }
 .corner { position:absolute; top:10px; right:12px; display:flex; flex-direction:column; align-items:flex-end; gap:6px; font-size:12px; color:var(--secondary-text-color); z-index:2; }
 .corner ha-icon { --mdc-icon-size:16px; }
@@ -2386,7 +2389,7 @@ svg .clickable { cursor:pointer; }
           </div>
           <div class="actions">${buttons}</div>
         </div>`}
-        ${(sayLowInks ? lows : []).map((c) => `<div class="alert"><ha-icon icon="mdi:alert-outline"></ha-icon><span>${t(hass, "alert_low")}${colon(hass)}<b class="ink" style="--pc-ink:${c.swatch}">${escapeHtml(c.label)}</b> ${Math.round(c.level)}%</span></div>`).join("")}
+        ${(sayLowInks ? lows : []).map((c) => `<div class="alert"><ha-icon icon="mdi:alert-outline"></ha-icon><span>${t(hass, "alert_low")}${colon(hass)}<span class="ink" style="--pc-ink:${c.swatch}"><b>${escapeHtml(c.label)}</b> ${Math.round(c.level)}%</span></span></div>`).join("")}
         ${(sayLowParts ? lowParts : []).map((c) => `<div class="alert"><ha-icon icon="mdi:wrench-outline"></ha-icon><span>${t(hass, "alert_part")}${colon(hass)}<b>${escapeHtml(c.label)}</b> ${Math.round(c.level)}%</span></div>`).join("")}
         ${cartMarkup}
         ${partsMarkup}
