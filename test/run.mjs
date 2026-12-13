@@ -1165,6 +1165,26 @@ const compact = render('printing', { compact: true }, TONERS);
 contains('compact: badge au lieu de l\'illustration', compact, 'class="badge"');
 check('compact: pas d\'illustration', /class="illu"/.test(compact), false);
 contains('compact: cartouches en barres', compact, 'class="supplies bars"');
+// #8: cartridge_rows only reached the cartridges, and the bars, which is all
+// the compact layouts have, stayed one per line whatever it said.
+const barCols = (html) => (String(html).match(/\.cols \{[^}]*grid-template-columns:repeat\((\d+),fit-content/) || [])[1];
+const barGrid = (html) => /class="supplies bars cols"/.test(html);
+for (const [label, layout] of [['side', { compact: 'side' }], ['icone', { compact: true }], ['style barres', { cartridge_style: 'bars' }]]) {
+  const at = (rows) => render('idle', { ...layout, cartridge_rows: rows }, TONERS);
+  check(`barres ${label}: 2 rangees donnent 2 colonnes`, barCols(at(2)), '2');
+  check(`barres ${label}: 1 rangee met les 4 sur une ligne`, barCols(at(1)), '4');
+  check(`barres ${label}: la grille est bien posee`, barGrid(at(2)), true);
+  // No existing card may change shape: without the option, one bar per line.
+  check(`barres ${label}: auto reste une par ligne`, barGrid(at('auto')), false);
+  check(`barres ${label}: sans l'option aussi`, barGrid(at(undefined)), false);
+  check(`barres ${label}: une valeur absurde aussi`, barGrid(at(0)), false);
+}
+check('barres: 4 rangees pour 4 encres restent une liste',
+  barGrid(render('idle', { compact: true, cartridge_rows: 4 }, TONERS)), false);
+// Four names, bars and levels do not fit across a phone: the bar drops under
+// the name, at a width that follows the number of columns.
+contains('barres: le seuil suit 2 colonnes', render('idle', { compact: true, cartridge_rows: 2 }, TONERS), '@container (max-width: 300px)');
+contains('barres: le seuil suit 4 colonnes', render('idle', { compact: true, cartridge_rows: 1 }, TONERS), '@container (max-width: 600px)');
 // The socket chip is pinned over the illustration, which compact mode does not
 // have: pinned there it landed on top of the buttons. It joins the flow instead.
 const compactPower = render('printing', { compact: true, plug_entity: 'switch.plug', power_entity: 'sensor.w' },

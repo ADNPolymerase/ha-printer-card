@@ -1,4 +1,4 @@
-const CARD_VERSION = "1.5.1";
+const CARD_VERSION = "1.6.0";
 
 console.info(
   "%c HA-PRINTER-CARD %c v" + CARD_VERSION + " ",
@@ -1660,6 +1660,18 @@ function supplyColumns(count, rows) {
   return count <= 5 ? count : Math.ceil(count / 2);
 }
 
+// The bars read one per line unless cartridge_rows says otherwise (issue #8):
+// "auto" never regroups them, so no existing card changes shape.
+function barColumns(count, rows) {
+  const forced = Number(rows);
+  return Number.isFinite(forced) && forced >= 1 && count > 1 ? supplyColumns(count, forced) : 1;
+}
+
+// Name, bar and level on one line need about this much per column. Under it the
+// bar slides below the other two, rather than shrinking to a dot or cutting
+// the names.
+const BAR_COL_MIN = 150;
+
 function inkBay(carts, bay, tappable) {
   if (!carts.length) return "";
   // A photo printer's eight inks laid side by side in a thirty unit bay would
@@ -2124,13 +2136,14 @@ class PrinterCard extends HTMLElement {
     const clk = tappable ? " clickable" : "";
     const ent = (id) => (tappable && id ? ` data-entity="${escapeHtml(id)}"` : "");
 
+    const barCols = bars ? barColumns(carts.length, cfg.cartridge_rows) : 1;
     const cartMarkup = carts.length === 0 || inside ? "" : bars
-      ? `<div class="supplies bars">${carts.map((c) => `
+      ? `<div class="barbox"><div class="supplies bars${barCols > 1 ? " cols" : ""}">${carts.map((c) => `
           <div class="row-b${clk} ${c.low ? "low" : ""}${c.stale ? " stale" : ""}"${ent(c.entity)} title="${escapeHtml(supplyTitle(hass, c))}">
             <span class="lbl">${escapeHtml(c.label)}</span>
             ${cartridgeBar(c.level, c.swatch, c.bands)}
             <span class="pct">${c.level === null ? "?" : Math.round(c.level)}%</span>
-          </div>`).join("")}</div>`
+          </div>`).join("")}</div></div>`
       : `<div class="supplies" style="grid-template-columns:repeat(${supplyColumns(carts.length, cfg.cartridge_rows)},minmax(0,1fr))">${carts.map((c, i) => `
           <div class="cart${clk} ${c.low ? "low" : ""}${c.stale ? " stale" : ""}"${ent(c.entity)} title="${escapeHtml(supplyTitle(hass, c))}">
             <span class="wrap">${cartridgeSvg(c.level, c.swatch, i, c.bands)}${c.low ? '<span class="lowdot">!</span>' : ""}</span>
@@ -2350,7 +2363,22 @@ svg .clickable { cursor:pointer; }
 .row-b .pct { flex:none; width:38px; text-align:right; }
 .bar { flex:1; height:8px; border-radius:4px; background:#d3d8de; position:relative; overflow:hidden; }
 .bar i { display:block; height:100%; border-radius:4px; }
-@media (prefers-reduced-motion: reduce) {
+${barCols > 1 ? `
+/* The rows dissolve into one shared grid, so that the bars of a column start at
+   the same place whatever the length of the names above and below them. */
+.barbox { container-type:inline-size; }
+.supplies.bars.cols { display:grid; grid-template-columns:repeat(${barCols},fit-content(88px) minmax(24px,1fr) auto); align-items:center; justify-items:stretch; gap:6px; }
+.cols .row-b { display:contents; }
+.cols .row-b .lbl { width:auto; }
+.cols .row-b .pct { width:auto; }
+.cols .row-b:not(:nth-child(${barCols}n+1)) .lbl { margin-left:10px; }
+@container (max-width: ${barCols * BAR_COL_MIN}px) {
+  .supplies.bars.cols { grid-template-columns:repeat(${barCols},minmax(0,1fr)); gap:8px 12px; }
+  .cols .row-b { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; gap:2px 4px; }
+  .cols .row-b:not(:nth-child(${barCols}n+1)) .lbl { margin-left:0; }
+  .cols .row-b .bar { grid-area:2 / 1 / 3 / -1; }
+}
+` : ""}@media (prefers-reduced-motion: reduce) {
   .sheet, .led, .badge, .photo .frame::after { animation:none !important; }
   .printing .sheet { opacity:1; transform:none; }
 }
