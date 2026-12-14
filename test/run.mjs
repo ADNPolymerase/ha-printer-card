@@ -875,6 +875,46 @@ check('pas de ligne de compteurs sans compteur',
 contains('les compteurs suivent la langue de la carte',
   renderDev('idle', { language: 'fr' }, COUNTERS), '12\u202f480');
 
+// `bw` is a word in a label and a token between two underscores in an entity
+// id, where `\b` finds no boundary at all, `_` being a word character: the
+// black-and-white counter of an Epson was filed as the total.
+const epsonBw = renderDev('idle', {}, {
+  'sensor.printer_pages_total': { state: '1234', attributes: { unit_of_measurement: 'pages', friendly_name: 'Pages' } },
+  'sensor.printer_function_bw_print': { state: '900', attributes: { unit_of_measurement: 'pages', friendly_name: 'Pages' } },
+});
+contains('function_bw_print compte en noir et blanc', countersLine(epsonBw), '900');
+check('et il ne devient pas le total',
+  /<b>1,234<\/b>[\s\S]*<b>900<\/b>/.test(countersLine(epsonBw)), true);
+
+// A speed carries the same word as a count. "Pages per minute" was read as a
+// page total, and on an ipp printer it has no unit to be rejected by either.
+// Alone on the card, so that nothing else can hide it: a speed that is not
+// denied becomes the printer's page total.
+const parMinute = (name) => countersLine(renderDev('idle', {}, {
+  'sensor.printer_rate': { state: '20', attributes: { friendly_name: name } },
+}));
+for (const [lang, name] of [['en', 'Pages per minute'], ['fr', 'Pages par minute'],
+  ['de', 'Seiten pro Minute'], ['nl', 'Pagina per minuut'], ['es', 'Paginas por minuto'],
+  ['it', 'Pagine al minuto'], ['sv', 'Sidor per minut'], ['ru', '\u0421\u0442\u0440\u0430\u043d\u0438\u0446 \u0432 \u043c\u0438\u043d\u0443\u0442\u0443'],
+  ['zh', '\u6bcf\u5206\u949f\u9875\u6570'], ['ppm', 'Pages speed']]) {
+  check(`une vitesse n'est pas un compteur (${lang})`, />20</.test(parMinute(name)), false);
+}
+// And the filter has not swallowed the counters themselves.
+contains('un vrai total passe toujours', countersLine(renderDev('idle', {}, {
+  'sensor.printer_rate': { state: '1234', attributes: { friendly_name: 'Pages printed' } },
+})), '1,234');
+
+// An integration that names its entities in the dashboard's language leaves
+// nothing English behind: a Chinese printer says \u9875 for page, not "page".
+const zhCounters = countersLine(renderDev('idle', {}, {
+  'sensor.printer_total': { state: '1234', attributes: { unit_of_measurement: 'pages', friendly_name: '\u5df2\u6253\u5370\u9875\u6570' } },
+  'sensor.printer_mono': { state: '1000', attributes: { unit_of_measurement: 'pages', friendly_name: '\u9ed1\u767d\u9875\u6570' } },
+  'sensor.printer_colour': { state: '234', attributes: { unit_of_measurement: 'pages', friendly_name: '\u5f69\u8272\u9875\u6570' } },
+}));
+contains('compteur chinois: total', zhCounters, '1,234');
+contains('compteur chinois: noir et blanc', zhCounters, '1,000');
+contains('compteur chinois: couleur', zhCounters, '234');
+
 // ── Mono printers ────────────────────────────────────────────────────────────
 // One cartridge, no colour anywhere in its name, and the machine prints black.
 
@@ -1044,6 +1084,47 @@ btnCard._print();
 check('print_entity script -> script.turn_on', called.join(' '), 'script turn_on script.test_print');
 btnCard._togglePlug();
 check('plug_entity -> homeassistant.toggle', called.join(' '), 'homeassistant toggle switch.plug');
+
+// ── Refresh button ───────────────────────────────────────────────────────────
+// The card shows what the last poll brought back, so changing a cartridge and
+// watching the card is a minute of waiting. The button asks for a reading now.
+contains('bouton actualiser quand refresh_entity est configure',
+  render('idle', { refresh_entity: 'button.printer_refresh' }), 'data-action="refresh"');
+check('pas de bouton actualiser sans refresh_entity',
+  /data-action="refresh"/.test(render('idle')), false);
+contains('actualiser porte son icone',
+  render('idle', { refresh_entity: 'button.printer_refresh' }), 'mdi:refresh');
+
+// Each domain is fired by its own service: a button is pressed, a script and a
+// switch are turned on. Wrong service, button that does nothing.
+const refreshCalls = (id) => {
+  let seen = null;
+  const c = new Card();
+  c.setConfig({ entity: 'sensor.printer', refresh_entity: id });
+  c.hass = { ...makeHass('idle'), callService: (d, s, data) => { seen = [d, s, data.entity_id].join(' '); } };
+  c._refresh();
+  return seen;
+};
+check('refresh_entity button -> button.press', refreshCalls('button.printer_refresh'),
+  'button press button.printer_refresh');
+check('refresh_entity input_button -> input_button.press', refreshCalls('input_button.go'),
+  'input_button press input_button.go');
+check('refresh_entity script -> script.turn_on', refreshCalls('script.poll_printer'),
+  'script turn_on script.poll_printer');
+check('refresh_entity switch -> homeassistant.turn_on', refreshCalls('switch.poll'),
+  'homeassistant turn_on switch.poll');
+check('pas de refresh_entity, pas d\'appel', refreshCalls(undefined), null);
+
+// The two buttons are two different entities: the one that refreshes must not
+// be the one that prints a test page.
+let fired = null;
+const twoBtn = new Card();
+twoBtn.setConfig({ entity: 'sensor.printer', print_entity: 'script.test_print', refresh_entity: 'button.printer_refresh' });
+twoBtn.hass = { ...makeHass('idle'), callService: (d, s, data) => { fired = data.entity_id; } };
+twoBtn._refresh();
+check('actualiser n\'imprime pas', fired, 'button.printer_refresh');
+twoBtn._print();
+check('imprimer n\'actualise pas', fired, 'script.test_print');
 
 // ── Language pinning ─────────────────────────────────────────────────────────
 

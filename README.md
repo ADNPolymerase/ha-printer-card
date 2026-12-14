@@ -100,6 +100,7 @@ If you installed it before the rename, the folder still belongs to the old repos
 | `printing_watts` | Watts above which the printer counts as printing, whatever it reports. `0` or unset disables it. One-way: it never hides a jam or an unplugged socket. |
 | `paper_entity` | Paper tray sensor. A `binary_sensor` is read by its device class: `problem` means *on* is the empty tray, anything else means *on* is paper present. A number at zero, or a state saying "empty", also counts. |
 | `print_entity` | `button`, `input_button`, `script` or `switch` fired by the *Test print* button. |
+| `refresh_entity` | Same four domains, fired by a *Refresh* button. The card shows what the last poll brought back, and an integration polls a printer every 30 to 60 seconds: point this at the integration's own refresh button and the dashboard can ask for a reading now, instead of waiting out the interval to see whether the cartridge you just changed took. Unset, no button. |
 | `web_url` | `auto` uses the address Home Assistant shows on the device page (the registry's `configuration_url`), falling back to the printer's own `uri_supported`. Or give a URL. Unset, no button. |
 | `shop_url` | Where to buy cartridges. Set it and a discreet basket appears in the top right corner, next to the socket. `{ref}` is replaced by the word for cartridges in the card's language followed by the printer's make and model, taken from the device registry rather than from the name you gave the card: `https://www.example.com/search?q={ref}` becomes a search for `Cartridges Canon TS8050 series`. A template with no `{ref}` is used as it stands, so a direct link to the page for your own machine works too. Tapping a cartridge still opens its history. `http` and `https` only. |
 | `low_threshold` | Low-supply threshold in %. Default: 20, or the printer's `marker_low_level` when that is higher. Give the id of an `input_number` instead of a number and the card reads that, so the threshold can be moved with a slider from the dashboard. An entity whose state is not a number counts as unset and the default takes over, rather than the alert quietly disappearing. |
@@ -136,6 +137,7 @@ power_entity: sensor.printer_socket_power
 printing_watts: 60
 paper_entity: binary_sensor.printer_tray_1
 print_entity: script.print_test_page
+refresh_entity: button.printer_refresh
 web_url: auto
 printer_type: mfp
 cartridge_style: inside

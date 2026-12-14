@@ -1,4 +1,4 @@
-const CARD_VERSION = "1.6.0";
+const CARD_VERSION = "1.7.0";
 
 console.info(
   "%c HA-PRINTER-CARD %c v" + CARD_VERSION + " ",
@@ -33,6 +33,7 @@ const T = {
     power_entity: "Power sensor (W)",
     plug_entity: "Printer socket (switch)",
     print_entity: "Test-print button or script",
+    refresh_entity: "Refresh button or script",
     web_url: "Web interface URL (auto = from the printer)",
     cartridges_hint: "Cartridges, one entity per line (empty = auto-detect)",
     p_waste: "Waste container", p_drum: "Drum", p_belt: "Belt unit", p_fuser: "Fuser", p_laser: "Laser unit",
@@ -55,7 +56,7 @@ const T = {
     alerts: "Low-supply alert", alerts_auto: "Only when the supply is not listed", alerts_always: "Always", alerts_never: "Never",
     low_threshold: "Low-cartridge threshold (%)",
     printing_watts: "Watts above which the printer counts as printing (0 = off)",
-    plug_on: "On", plug_off: "Off", web_btn: "Web", print_btn: "Test print",
+    plug_on: "On", plug_off: "Off", web_btn: "Web", print_btn: "Test print", refresh_btn: "Refresh",
     section_look: "Appearance", section_advanced: "Advanced",
   },
   fr: {
@@ -77,6 +78,7 @@ const T = {
     power_entity: "Capteur de puissance (W)",
     plug_entity: "Prise de l'imprimante (switch)",
     print_entity: "Bouton ou script d'impression de test",
+    refresh_entity: "Bouton ou script d'actualisation",
     web_url: "URL de l'interface web (auto = depuis l'imprimante)",
     cartridges_hint: "Cartouches, une entit\u00e9 par ligne (vide = d\u00e9tection auto)",
     p_waste: "R\u00e9cup\u00e9rateur", p_drum: "Tambour", p_belt: "Courroie", p_fuser: "Four", p_laser: "Unit\u00e9 laser",
@@ -99,7 +101,7 @@ const T = {
     alerts: "Alerte consommable bas", alerts_auto: "Seulement si le consommable n'est pas list\u00e9", alerts_always: "Toujours", alerts_never: "Jamais",
     low_threshold: "Seuil de cartouche basse (%)",
     printing_watts: "Watts au-del\u00e0 desquels l'imprimante imprime (0 = d\u00e9sactiv\u00e9)",
-    plug_on: "Allumer", plug_off: "\u00c9teindre", web_btn: "Web", print_btn: "Test",
+    plug_on: "Allumer", plug_off: "\u00c9teindre", web_btn: "Web", print_btn: "Test", refresh_btn: "Actualiser",
     section_look: "Apparence", section_advanced: "Avanc\u00e9",
   },
   de: {
@@ -121,6 +123,7 @@ const T = {
     power_entity: "Leistungssensor (W)",
     plug_entity: "Steckdose des Druckers (Switch)",
     print_entity: "Taste oder Skript f\u00fcr Testdruck",
+    refresh_entity: "Taste oder Skript zum Aktualisieren",
     web_url: "URL der Weboberfl\u00e4che (auto = vom Drucker)",
     cartridges_hint: "Patronen, eine Entit\u00e4t pro Zeile (leer = automatisch)",
     p_waste: "Resttonerbeh\u00e4lter", p_drum: "Trommel", p_belt: "Transferband", p_fuser: "Fixiereinheit", p_laser: "Lasereinheit",
@@ -143,7 +146,7 @@ const T = {
     alerts: "Warnung bei niedrigem F\u00fcllstand", alerts_auto: "Nur wenn das Verbrauchsmaterial nicht aufgef\u00fchrt ist", alerts_always: "Immer", alerts_never: "Nie",
     low_threshold: "Schwelle f\u00fcr niedrigen F\u00fcllstand (%)",
     printing_watts: "Watt, ab denen der Drucker als druckend gilt (0 = aus)",
-    plug_on: "Ein", plug_off: "Aus", web_btn: "Web", print_btn: "Testdruck",
+    plug_on: "Ein", plug_off: "Aus", web_btn: "Web", print_btn: "Testdruck", refresh_btn: "Aktualisieren",
     section_look: "Darstellung", section_advanced: "Erweitert",
   },
   es: {
@@ -165,6 +168,7 @@ const T = {
     power_entity: "Sensor de potencia (W)",
     plug_entity: "Enchufe de la impresora (switch)",
     print_entity: "Bot\u00f3n o script de impresi\u00f3n de prueba",
+    refresh_entity: "Bot\u00f3n o script de actualizaci\u00f3n",
     web_url: "URL de la interfaz web (auto = desde la impresora)",
     cartridges_hint: "Cartuchos, una entidad por l\u00ednea (vac\u00edo = autom\u00e1tico)",
     p_waste: "Dep\u00f3sito de residuos", p_drum: "Tambor", p_belt: "Correa", p_fuser: "Fusor", p_laser: "Unidad l\u00e1ser",
@@ -187,7 +191,7 @@ const T = {
     alerts: "Aviso de consumible bajo", alerts_auto: "Solo si el consumible no aparece en la lista", alerts_always: "Siempre", alerts_never: "Nunca",
     low_threshold: "Umbral de cartucho bajo (%)",
     printing_watts: "Vatios a partir de los cuales se considera que imprime (0 = desactivado)",
-    plug_on: "Encender", plug_off: "Apagar", web_btn: "Web", print_btn: "Prueba",
+    plug_on: "Encender", plug_off: "Apagar", web_btn: "Web", print_btn: "Prueba", refresh_btn: "Actualizar",
     section_look: "Apariencia", section_advanced: "Avanzado",
   },
   it: {
@@ -209,6 +213,7 @@ const T = {
     power_entity: "Sensore di potenza (W)",
     plug_entity: "Presa della stampante (switch)",
     print_entity: "Pulsante o script di stampa di prova",
+    refresh_entity: "Pulsante o script di aggiornamento",
     web_url: "URL dell'interfaccia web (auto = dalla stampante)",
     cartridges_hint: "Cartucce, una entit\u00e0 per riga (vuoto = automatico)",
     p_waste: "Contenitore di scarto", p_drum: "Tamburo", p_belt: "Cinghia", p_fuser: "Fusore", p_laser: "Unit\u00e0 laser",
@@ -231,7 +236,7 @@ const T = {
     alerts: "Avviso di consumabile in esaurimento", alerts_auto: "Solo se il consumabile non \u00e8 elencato", alerts_always: "Sempre", alerts_never: "Mai",
     low_threshold: "Soglia di cartuccia scarica (%)",
     printing_watts: "Watt oltre i quali la stampante risulta in stampa (0 = disattivato)",
-    plug_on: "Accendi", plug_off: "Spegni", web_btn: "Web", print_btn: "Prova",
+    plug_on: "Accendi", plug_off: "Spegni", web_btn: "Web", print_btn: "Prova", refresh_btn: "Aggiorna",
     section_look: "Aspetto", section_advanced: "Avanzate",
   },
   nl: {
@@ -253,6 +258,7 @@ const T = {
     power_entity: "Vermogenssensor (W)",
     plug_entity: "Stopcontact van de printer (switch)",
     print_entity: "Knop of script voor testafdruk",
+    refresh_entity: "Knop of script om te verversen",
     web_url: "URL van de webinterface (auto = van de printer)",
     cartridges_hint: "Cartridges, \u00e9\u00e9n entiteit per regel (leeg = automatisch)",
     p_waste: "Resttonerbak", p_drum: "Drum", p_belt: "Riem", p_fuser: "Fuser", p_laser: "Lasereenheid",
@@ -275,7 +281,7 @@ const T = {
     alerts: "Waarschuwing bijna leeg", alerts_auto: "Alleen als het verbruiksartikel niet in de lijst staat", alerts_always: "Altijd", alerts_never: "Nooit",
     low_threshold: "Drempel voor bijna lege cartridge (%)",
     printing_watts: "Watt waarboven de printer als afdrukkend telt (0 = uit)",
-    plug_on: "Aan", plug_off: "Uit", web_btn: "Web", print_btn: "Testafdruk",
+    plug_on: "Aan", plug_off: "Uit", web_btn: "Web", print_btn: "Testafdruk", refresh_btn: "Verversen",
     section_look: "Weergave", section_advanced: "Geavanceerd",
   },
   pt: {
@@ -297,6 +303,7 @@ const T = {
     power_entity: "Sensor de pot\u00eancia (W)",
     plug_entity: "Tomada da impressora (switch)",
     print_entity: "Bot\u00e3o ou script de impress\u00e3o de teste",
+    refresh_entity: "Bot\u00e3o ou script de atualiza\u00e7\u00e3o",
     web_url: "URL da interface web (auto = a partir da impressora)",
     cartridges_hint: "Cartuchos, uma entidade por linha (vazio = autom\u00e1tico)",
     p_waste: "Dep\u00f3sito de res\u00edduos", p_drum: "Tambor", p_belt: "Correia", p_fuser: "Fusor", p_laser: "Unidade laser",
@@ -319,7 +326,7 @@ const T = {
     alerts: "Aviso de consum\u00edvel quase no fim", alerts_auto: "Apenas se o consum\u00edvel n\u00e3o estiver na lista", alerts_always: "Sempre", alerts_never: "Nunca",
     low_threshold: "Limiar de cartucho baixo (%)",
     printing_watts: "Watts acima dos quais a impressora conta como a imprimir (0 = desligado)",
-    plug_on: "Ligar", plug_off: "Desligar", web_btn: "Web", print_btn: "Teste",
+    plug_on: "Ligar", plug_off: "Desligar", web_btn: "Web", print_btn: "Teste", refresh_btn: "Atualizar",
     section_look: "Apar\u00eancia", section_advanced: "Avan\u00e7ado",
   },
   sv: {
@@ -341,6 +348,7 @@ const T = {
     power_entity: "Effektsensor (W)",
     plug_entity: "Skrivarens uttag (switch)",
     print_entity: "Knapp eller skript f\u00f6r testutskrift",
+    refresh_entity: "Knapp eller skript f\u00f6r uppdatering",
     web_url: "Webbgr\u00e4nssnittets URL (auto = fr\u00e5n skrivaren)",
     cartridges_hint: "Patroner, en entitet per rad (tomt = automatiskt)",
     p_waste: "Spilltonerbeh\u00e5llare", p_drum: "Trumma", p_belt: "Band", p_fuser: "Fixeringsenhet", p_laser: "Laserenhet",
@@ -363,7 +371,7 @@ const T = {
     alerts: "Varning f\u00f6r l\u00e5g niv\u00e5", alerts_auto: "Bara om f\u00f6rbrukningsmaterialet inte listas", alerts_always: "Alltid", alerts_never: "Aldrig",
     low_threshold: "Gr\u00e4ns f\u00f6r l\u00e5g patron (%)",
     printing_watts: "Watt \u00f6ver vilka skrivaren r\u00e4knas som utskrivande (0 = av)",
-    plug_on: "P\u00e5", plug_off: "Av", web_btn: "Webb", print_btn: "Testutskrift",
+    plug_on: "P\u00e5", plug_off: "Av", web_btn: "Webb", print_btn: "Testutskrift", refresh_btn: "Uppdatera",
     section_look: "Utseende", section_advanced: "Avancerat",
   },
   no: {
@@ -385,6 +393,7 @@ const T = {
     power_entity: "Effektsensor (W)",
     plug_entity: "Skriverens stikkontakt (switch)",
     print_entity: "Knapp eller skript for testutskrift",
+    refresh_entity: "Knapp eller skript for oppdatering",
     web_url: "URL til nettgrensesnittet (auto = fra skriveren)",
     cartridges_hint: "Patroner, \u00e9n entitet per linje (tom = automatisk)",
     p_waste: "Spilltonerbeholder", p_drum: "Trommel", p_belt: "Belte", p_fuser: "Fikseringsenhet", p_laser: "Laserenhet",
@@ -407,7 +416,7 @@ const T = {
     alerts: "Varsel om lavt niv\u00e5", alerts_auto: "Bare hvis forbruksmateriellet ikke er listet", alerts_always: "Alltid", alerts_never: "Aldri",
     low_threshold: "Grense for lav patron (%)",
     printing_watts: "Watt over dette regnes skriveren som utskrivende (0 = av)",
-    plug_on: "P\u00e5", plug_off: "Av", web_btn: "Web", print_btn: "Testutskrift",
+    plug_on: "P\u00e5", plug_off: "Av", web_btn: "Web", print_btn: "Testutskrift", refresh_btn: "Oppdater",
     section_look: "Utseende", section_advanced: "Avansert",
   },
   da: {
@@ -429,6 +438,7 @@ const T = {
     power_entity: "Effektsensor (W)",
     plug_entity: "Printerens stikkontakt (switch)",
     print_entity: "Knap eller script til testudskrift",
+    refresh_entity: "Knap eller script til opdatering",
     web_url: "URL til webgr\u00e6nsefladen (auto = fra printeren)",
     cartridges_hint: "Patroner, \u00e9n entitet pr. linje (tom = automatisk)",
     p_waste: "Spildtonerbeholder", p_drum: "Tromle", p_belt: "B\u00e6lte", p_fuser: "Fikseringsenhed", p_laser: "Laserenhed",
@@ -451,7 +461,7 @@ const T = {
     alerts: "Advarsel om lavt niveau", alerts_auto: "Kun hvis forbrugsstoffet ikke er p\u00e5 listen", alerts_always: "Altid", alerts_never: "Aldrig",
     low_threshold: "Gr\u00e6nse for lav patron (%)",
     printing_watts: "Watt over hvilke printeren t\u00e6ller som udskrivende (0 = fra)",
-    plug_on: "T\u00e6nd", plug_off: "Sluk", web_btn: "Web", print_btn: "Testudskrift",
+    plug_on: "T\u00e6nd", plug_off: "Sluk", web_btn: "Web", print_btn: "Testudskrift", refresh_btn: "Opdater",
     section_look: "Udseende", section_advanced: "Avanceret",
   },
   pl: {
@@ -473,6 +483,7 @@ const T = {
     power_entity: "Czujnik mocy (W)",
     plug_entity: "Gniazdko drukarki (switch)",
     print_entity: "Przycisk lub skrypt wydruku testowego",
+    refresh_entity: "Przycisk lub skrypt od\u015bwie\u017cania",
     web_url: "Adres URL interfejsu WWW (auto = z drukarki)",
     cartridges_hint: "Kartrid\u017ce, jedna encja na wiersz (puste = automatycznie)",
     p_waste: "Pojemnik na zu\u017cyty toner", p_drum: "B\u0119ben", p_belt: "Pas transferowy", p_fuser: "Utrwalacz", p_laser: "Modu\u0142 lasera",
@@ -495,7 +506,7 @@ const T = {
     alerts: "Ostrze\u017cenie o niskim poziomie", alerts_auto: "Tylko gdy materia\u0142 nie jest na li\u015bcie", alerts_always: "Zawsze", alerts_never: "Nigdy",
     low_threshold: "Pr\u00f3g niskiego poziomu (%)",
     printing_watts: "Waty, powy\u017cej kt\u00f3rych drukarka liczy si\u0119 jako drukuj\u0105ca (0 = wy\u0142\u0105czone)",
-    plug_on: "W\u0142\u0105cz", plug_off: "Wy\u0142\u0105cz", web_btn: "WWW", print_btn: "Wydruk testowy",
+    plug_on: "W\u0142\u0105cz", plug_off: "Wy\u0142\u0105cz", web_btn: "WWW", print_btn: "Wydruk testowy", refresh_btn: "Od\u015bwie\u017c",
     section_look: "Wygl\u0105d", section_advanced: "Zaawansowane",
   },
   ru: {
@@ -517,6 +528,7 @@ const T = {
     power_entity: "\u0414\u0430\u0442\u0447\u0438\u043a \u043c\u043e\u0449\u043d\u043e\u0441\u0442\u0438 (\u0412\u0442)",
     plug_entity: "\u0420\u043e\u0437\u0435\u0442\u043a\u0430 \u043f\u0440\u0438\u043d\u0442\u0435\u0440\u0430 (switch)",
     print_entity: "\u041a\u043d\u043e\u043f\u043a\u0430 \u0438\u043b\u0438 \u0441\u043a\u0440\u0438\u043f\u0442 \u0442\u0435\u0441\u0442\u043e\u0432\u043e\u0439 \u043f\u0435\u0447\u0430\u0442\u0438",
+    refresh_entity: "\u041a\u043d\u043e\u043f\u043a\u0430 \u0438\u043b\u0438 \u0441\u043a\u0440\u0438\u043f\u0442 \u043e\u0431\u043d\u043e\u0432\u043b\u0435\u043d\u0438\u044f",
     web_url: "URL \u0432\u0435\u0431-\u0438\u043d\u0442\u0435\u0440\u0444\u0435\u0439\u0441\u0430 (auto = \u043e\u0442 \u043f\u0440\u0438\u043d\u0442\u0435\u0440\u0430)",
     cartridges_hint: "\u041a\u0430\u0440\u0442\u0440\u0438\u0434\u0436\u0438, \u043f\u043e \u043e\u0434\u043d\u043e\u043c\u0443 \u043e\u0431\u044a\u0435\u043a\u0442\u0443 \u0432 \u0441\u0442\u0440\u043e\u043a\u0435 (\u043f\u0443\u0441\u0442\u043e = \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438)",
     p_waste: "\u0411\u0443\u043d\u043a\u0435\u0440 \u043e\u0442\u0440\u0430\u0431\u043e\u0442\u0430\u043d\u043d\u043e\u0433\u043e \u0442\u043e\u043d\u0435\u0440\u0430", p_drum: "\u0411\u0430\u0440\u0430\u0431\u0430\u043d", p_belt: "\u0420\u0435\u043c\u0435\u043d\u044c \u043f\u0435\u0440\u0435\u043d\u043e\u0441\u0430", p_fuser: "\u0422\u0435\u0440\u043c\u043e\u0431\u043b\u043e\u043a", p_laser: "\u041b\u0430\u0437\u0435\u0440\u043d\u044b\u0439 \u0431\u043b\u043e\u043a",
@@ -539,7 +551,7 @@ const T = {
     alerts: "\u041f\u0440\u0435\u0434\u0443\u043f\u0440\u0435\u0436\u0434\u0435\u043d\u0438\u0435 \u043e \u043d\u0438\u0437\u043a\u043e\u043c \u0443\u0440\u043e\u0432\u043d\u0435", alerts_auto: "\u0422\u043e\u043b\u044c\u043a\u043e \u0435\u0441\u043b\u0438 \u0440\u0430\u0441\u0445\u043e\u0434\u043d\u0438\u043a \u043d\u0435 \u0432 \u0441\u043f\u0438\u0441\u043a\u0435", alerts_always: "\u0412\u0441\u0435\u0433\u0434\u0430", alerts_never: "\u041d\u0438\u043a\u043e\u0433\u0434\u0430",
     low_threshold: "\u041f\u043e\u0440\u043e\u0433 \u043d\u0438\u0437\u043a\u043e\u0433\u043e \u0443\u0440\u043e\u0432\u043d\u044f (%)",
     printing_watts: "\u0412\u0430\u0442\u0442\u044b, \u0432\u044b\u0448\u0435 \u043a\u043e\u0442\u043e\u0440\u044b\u0445 \u043f\u0440\u0438\u043d\u0442\u0435\u0440 \u0441\u0447\u0438\u0442\u0430\u0435\u0442\u0441\u044f \u043f\u0435\u0447\u0430\u0442\u0430\u044e\u0449\u0438\u043c (0 = \u0432\u044b\u043a\u043b.)",
-    plug_on: "\u0412\u043a\u043b.", plug_off: "\u0412\u044b\u043a\u043b.", web_btn: "\u0412\u0435\u0431", print_btn: "\u0422\u0435\u0441\u0442 \u043f\u0435\u0447\u0430\u0442\u0438",
+    plug_on: "\u0412\u043a\u043b.", plug_off: "\u0412\u044b\u043a\u043b.", web_btn: "\u0412\u0435\u0431", print_btn: "\u0422\u0435\u0441\u0442 \u043f\u0435\u0447\u0430\u0442\u0438", refresh_btn: "\u041e\u0431\u043d\u043e\u0432\u0438\u0442\u044c",
     section_look: "\u0412\u043d\u0435\u0448\u043d\u0438\u0439 \u0432\u0438\u0434", section_advanced: "\u0414\u043e\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u043e",
   },
   zh: {
@@ -561,6 +573,7 @@ const T = {
     power_entity: "\u529f\u7387\u4f20\u611f\u5668\uff08W\uff09",
     plug_entity: "\u6253\u5370\u673a\u63d2\u5ea7\uff08switch\uff09",
     print_entity: "\u6d4b\u8bd5\u6253\u5370\u6309\u94ae\u6216\u811a\u672c",
+    refresh_entity: "\u5237\u65b0\u6309\u94ae\u6216\u811a\u672c",
     web_url: "\u7f51\u9875\u754c\u9762\u5730\u5740\uff08auto = \u53d6\u81ea\u6253\u5370\u673a\uff09",
     cartridges_hint: "\u58a8\u76d2\uff0c\u6bcf\u884c\u4e00\u4e2a\u5b9e\u4f53\uff08\u7559\u7a7a = \u81ea\u52a8\u8bc6\u522b\uff09",
     p_waste: "\u5e9f\u7c89\u4ed3", p_drum: "\u7852\u9f13", p_belt: "\u8f6c\u5370\u5e26", p_fuser: "\u5b9a\u5f71\u5668", p_laser: "\u6fc0\u5149\u7ec4\u4ef6",
@@ -583,7 +596,7 @@ const T = {
     alerts: "\u8017\u6750\u4e0d\u8db3\u63d0\u793a", alerts_auto: "\u4ec5\u5728\u672a\u5217\u51fa\u8017\u6750\u65f6", alerts_always: "\u59cb\u7ec8", alerts_never: "\u4ece\u4e0d",
     low_threshold: "\u58a8\u76d2\u4e0d\u8db3\u9608\u503c\uff08%\uff09",
     printing_watts: "\u8d85\u8fc7\u8be5\u74e6\u6570\u5373\u89c6\u4e3a\u6b63\u5728\u6253\u5370\uff080 = \u5173\u95ed\uff09",
-    plug_on: "\u5f00\u542f", plug_off: "\u5173\u95ed", web_btn: "\u7f51\u9875", print_btn: "\u6d4b\u8bd5\u6253\u5370",
+    plug_on: "\u5f00\u542f", plug_off: "\u5173\u95ed", web_btn: "\u7f51\u9875", print_btn: "\u6d4b\u8bd5\u6253\u5370", refresh_btn: "\u5237\u65b0",
     section_look: "\u5916\u89c2", section_advanced: "\u9ad8\u7ea7",
   },
 };
@@ -1275,10 +1288,20 @@ function supplyLabel(hass, c, printerName) {
 // Page counters: Brother, Epson, HP, Dell and the SNMP integrations all expose
 // them, each with its own wording. Scans, copies, faxes and jams are counters
 // too, and none of them belongs on a line about what the printer has printed.
-const COUNTER_NAME = /page|pages|counter|compteur|volume|impressions|zaehler|seiten/i;
-const COUNTER_DENY = /jam|bourrage|mispick|miss.?pick|remaining|restant|duplex|simplex/i;
-const COUNTER_BW = /\bb\s*(&|and|\/)?\s*w\b|black.?and.?white|monochrome|\bmono\b|noir et blanc|\bn&b\b|schwarz.?weiss|blanco y negro/i;
-const COUNTER_COLOR = /colou?r|couleur|farb|kleur|colore|kolor/i;
+// An integration that names its entities in the dashboard's language leaves
+// the entity id as the only English, and on a Chinese printer there is none
+// of either: "\u5df2\u6253\u5370\u9875\u6570" carries no "page" and sensor.printer_pages_bw
+// says nothing a reader of that card would recognise.
+const COUNTER_NAME = /page|pages|counter|compteur|volume|impressions|zaehler|seiten|sidor|p[\u00e1a]gina|pagine|\u0441\u0442\u0440\u0430\u043d\u0438\u0446|\u9875|\u5f20|\u6253\u5370|\u590d\u5370|\u626b\u63cf|\u4f20\u771f/i;
+// A speed is not a count: "pages per minute" carries the same word and landed
+// on the card as a page total. Written per language rather than per word, so
+// that "Seiten pro Minute" and "pages par minute" go out with it.
+const COUNTER_DENY = /jam|bourrage|mispick|miss.?pick|remaining|restant|duplex|simplex|(per|par|pro|por|al|na|in)[\s.-]?min(ut|uut)|\u0432[\s.-]?\u043c\u0438\u043d\u0443\u0442|\bppm\b|\bipm\b|speed|vitesse|geschwindigkeit|velocid|velocit|snelheid|hastighet|pr[e\u0119]dko|\u901f\u5ea6|\u6bcf\u5206\u949f/i;
+// `bw` is a word of its own in a label, and in an entity id a token between
+// two underscores -- where `\b` finds no boundary at all, `_` being a word
+// character. `sensor.printer_function_bw_print` was counted as a total.
+const COUNTER_BW = /\bb\s*(&|and|\/)?\s*w\b|(^|[^a-z])bw([^a-z]|$)|black.?and.?white|monochrome|\bmono\b|noir et blanc|\bn&b\b|schwarz.?weiss|blanco y negro|\u9ed1\u767d|\u5355\u8272/i;
+const COUNTER_COLOR = /colou?r|couleur|farb|kleur|colore|kolor|\u0446\u0432\u0435\u0442|\u5f69\u8272/i;
 
 // A multifunction counts four different things, and an all-in-one that split
 // itself into a Printer, a Scanner and a Copy device says so in the device
@@ -1953,8 +1976,10 @@ class PrinterCard extends HTMLElement {
     if (id) this._hass.callService("homeassistant", "toggle", { entity_id: id });
   }
 
-  _print() {
-    const id = this._config.print_entity;
+  // A button, an input_button, a script and a switch are each fired by their
+  // own service, and the two action buttons differ only in which entity they
+  // point at.
+  _fire(id) {
     if (!id) return;
     const domain = domainOf(id);
     if (domain === "button" || domain === "input_button") {
@@ -1964,6 +1989,18 @@ class PrinterCard extends HTMLElement {
     } else {
       this._hass.callService("homeassistant", "turn_on", { entity_id: id });
     }
+  }
+
+  _print() {
+    this._fire(this._config.print_entity);
+  }
+
+  // The card shows what the last poll brought back, and an integration polls
+  // a printer every 30 to 60 seconds. Point this at the integration's own
+  // refresh button and the dashboard can ask for a reading now, rather than
+  // waiting out the interval to see whether the cartridge just changed took.
+  _refresh() {
+    this._fire(this._config.refresh_entity);
   }
 
   // What the live state machine cannot answer, the recorder can: the last
@@ -2122,6 +2159,7 @@ class PrinterCard extends HTMLElement {
     const signature = JSON.stringify([
       norm, name, msg, url, lang(hass), compactMode, cfg.printer_type,
       cfg.cartridge_style, showPower, plugOn, watts, !!cfg.print_entity,
+      !!cfg.refresh_entity,
       inside, noPaper, counters, cfg.cartridge_rows, photo, cfg.counters_align,
       topName, shop && shop.url, extras.map((e) => [e.entity, e.label, e.value]),
       supplies.map((c) => [c.entity, c.level, c.low, c.color, c.kind, c.stale]),
@@ -2217,6 +2255,9 @@ class PrinterCard extends HTMLElement {
         : "",
       cfg.print_entity
         ? `<button data-action="print" title="${t(hass, "print_btn")}"><ha-icon icon="mdi:printer-check"></ha-icon><span>${t(hass, "print_btn")}</span></button>`
+        : "",
+      cfg.refresh_entity
+        ? `<button data-action="refresh" title="${t(hass, "refresh_btn")}"><ha-icon icon="mdi:refresh"></ha-icon><span>${t(hass, "refresh_btn")}</span></button>`
         : "",
       url
         ? `<a class="btn" href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" title="${t(hass, "web_btn")}"><ha-icon icon="mdi:open-in-new"></ha-icon><span>${t(hass, "web_btn")}</span></a>`
@@ -2443,6 +2484,7 @@ ${barCols > 1 ? `
       b.addEventListener("click", (ev) => {
         ev.stopPropagation();
         if (b.dataset.action === "plug") this._togglePlug();
+        else if (b.dataset.action === "refresh") this._refresh();
         else this._print();
       });
     });
@@ -2458,6 +2500,7 @@ const EDITOR_PICKERS = [
   { field: "plug_entity", domains: ["switch", "input_boolean"] },
   { field: "power_entity", domains: ["sensor"] },
   { field: "print_entity", domains: ["button", "input_button", "script", "switch"] },
+  { field: "refresh_entity", domains: ["button", "input_button", "script", "switch"] },
   { field: "paper_entity", domains: ["binary_sensor", "sensor"] },
 ];
 
@@ -2710,10 +2753,11 @@ details .form { padding-top:10px; }
             </div>
           </div>
         </details>
-        <details ${cfg.print_entity || cfg.paper_entity || cfg.web_url || cfg.cartridges || cfg.counters || cfg.extra_entities || cfg.shop_url || cfg.printing_watts || cfg.low_threshold ? "open" : ""}>
+        <details ${cfg.print_entity || cfg.refresh_entity || cfg.paper_entity || cfg.web_url || cfg.cartridges || cfg.counters || cfg.extra_entities || cfg.shop_url || cfg.printing_watts || cfg.low_threshold ? "open" : ""}>
           <summary>${t(hass, "section_advanced")}</summary>
           <div class="form">
             <div class="row" data-picker="print_entity"></div>
+            <div class="row" data-picker="refresh_entity"></div>
             <div class="row" data-picker="paper_entity"></div>
             <div class="row">
               <label>${t(hass, "web_url")}</label>

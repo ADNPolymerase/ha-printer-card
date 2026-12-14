@@ -100,6 +100,7 @@ Si vous l'aviez installée avant le renommage, le dossier appartient encore à l
 | `printing_watts` | Watts au-delà desquels l'imprimante est considérée en impression, quoi qu'elle annonce. `0` ou vide désactive. À sens unique : ne masque jamais un bourrage ni une prise coupée. |
 | `paper_entity` | Capteur du bac à papier. Un `binary_sensor` est lu selon sa classe : `problem` signifie que *on* est le bac vide, sinon *on* signifie qu'il y a du papier. Un nombre à zéro, ou un état qui dit « vide », comptent aussi. |
 | `print_entity` | `button`, `input_button`, `script` ou `switch` déclenché par le bouton *Test*. |
+| `refresh_entity` | Les mêmes quatre domaines, déclenchés par un bouton *Actualiser*. La carte montre ce qu'a rapporté la dernière interrogation, et une intégration interroge l'imprimante toutes les 30 à 60 secondes : pointez-le sur le bouton d'actualisation de l'intégration et le tableau de bord peut demander une lecture tout de suite, au lieu d'attendre l'intervalle pour voir si la cartouche que vous venez de changer est bien prise en compte. Sans lui, pas de bouton. |
 | `web_url` | `auto` reprend l'adresse que Home Assistant affiche sur la page de l'appareil (la `configuration_url` du registre), et retombe sur le propre `uri_supported` de l'imprimante. Ou indiquer une URL. Vide, pas de bouton. |
 | `shop_url` | Où acheter les cartouches. Dès qu'elle est renseignée, un panier discret apparaît en haut à droite, à côté de la prise. `{ref}` est remplacé par le mot cartouches dans la langue de la carte, suivi de la marque et du modèle lus dans le registre d'appareils et non du nom que vous avez donné à la carte : `https://www.example.com/search?q={ref}` devient une recherche de `Cartouches Canon TS8050 series`. Un modèle sans `{ref}` est pris tel quel, donc un lien direct vers la page de votre machine fonctionne aussi. Le clic sur une cartouche ouvre toujours son historique. `http` et `https` uniquement. |
 | `low_threshold` | Seuil de consommable bas en %. Par défaut 20, ou le `marker_low_level` de l'imprimante s'il est plus haut. Donner l'identifiant d'un `input_number` au lieu d'un nombre et la carte le lit, ce qui permet de régler le seuil au curseur depuis le tableau de bord. Une entité dont l'état n'est pas un nombre compte comme non renseignée et le défaut reprend, plutôt que de faire disparaître l'alerte sans rien dire. |
@@ -136,6 +137,7 @@ power_entity: sensor.prise_imprimante_power
 printing_watts: 60
 paper_entity: binary_sensor.imprimante_bac_1
 print_entity: script.page_de_test
+refresh_entity: button.actualiser_imprimante
 web_url: auto
 printer_type: mfp
 cartridge_style: inside
