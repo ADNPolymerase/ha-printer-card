@@ -957,7 +957,7 @@ check('sans libell\u00e9, l\'id nettoy\u00e9 d\u00e9cide seul',
 // when it builds the id, so the name sits in the middle of it. A renamed
 // device is the same trap the other way round: the ids keep the old name.
 const HP3302 = 'HP Color LaserJet Pro MFP 3302';
-const hpRow = (seed, idPrefix, device, listed) => {
+const hpRow = (seed, idPrefix, device, listed, extra = {}) => {
   const label = device.name_by_user || device.name;
   const parts = { gedruckte_seiten: [166, 'Gedruckte Seiten'], gedruckte_farbseiten: [139, 'Gedruckte Farbseiten'],
     gedruckte_schwarz_weiss_seiten: [27, 'Gedruckte Schwarz-Wei\u00df-Seiten'], gescannte_seiten: [108, 'Gescannte Seiten'] };
@@ -968,7 +968,7 @@ const hpRow = (seed, idPrefix, device, listed) => {
     entities[idPrefix + suffix] = { device_id: 'hp' };
   }
   const c = new Card();
-  c.setConfig({ entity: seed, ...(listed ? { counters: Object.keys(parts).map((x) => idPrefix + x) } : {}) });
+  c.setConfig({ entity: seed, ...extra, ...(listed ? { counters: Object.keys(parts).map((x) => idPrefix + x) } : {}) });
   c.hass = { states, entities, devices: { ipp: device, hp: device }, language: 'en' };
   return (markup(c).match(/class="counters[\s\S]*/) || [''])[0].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
 };
@@ -987,6 +987,25 @@ const lone = countersLine(render('idle', { counters: ['sensor.buro_color_pages']
   'sensor.buro_color_pages': { state: '139', attributes: {} },
 }, { friendly_name: 'Color LaserJet' }));
 check('un "color" isole au milieu de l\'id reste une couleur', /<b>139<\/b> colou?r/i.test(lone) || lone, true);
+
+const editorHtml = (cfg) => {
+  const e = new Editor();
+  e.setConfig({ entity: 'sensor.printer', ...cfg });
+  e.hass = makeHass('idle');
+  return e._root ? e._root.innerHTML : '';
+};
+
+// One row the owner never uses, dropped without listing all the others.
+const hiding = (hide, listed) => hpRow('sensor.hp_color_laserjet_pro_mfp_3302', areaPrefix, { name: HP3302 }, listed, { hide_counters: hide });
+check('hide_counters enleve la ligne demandee', /Scanned/.test(hiding(['scan'])), false);
+check('et garde les autres', /Printed 166 pages 27 B&W 139 colou?r/i.test(hiding(['scan'])), true);
+check('il vaut aussi pour une liste de compteurs', /Scanned/.test(hiding(['scan'], true)), false);
+check('une valeur seule suffit, casse libre', /Scanned/.test(hiding(' Scan ')), false);
+check('un mot inconnu ne cache rien', hiding(['telex']), hiding(undefined));
+check('tout cacher enleve le bloc', hiding(['print', 'scan']), '');
+const hideBox = (cfg, fn) => new RegExp(`data-hide-counter="${fn}" checked`).test(editorHtml(cfg));
+check('editeur: la case du fax est cochee', hideBox({ hide_counters: ['fax'] }, 'fax'), true);
+check('editeur: pas les autres', hideBox({ hide_counters: ['fax'] }, 'scan'), false);
 
 // German puts a prefix in front of the verb, and an entity id puts an
 // underscore in front of the token: `\bscan` and `\bfax` matched neither, so
@@ -1329,12 +1348,6 @@ check('une photo renvoie "dans l\'imprimante" vers les cartouches',
   /class="supplies"/.test(render('idle', { image: '/local/p.jpg', cartridge_style: 'inside' }, TONERS)), true);
 check('et la case ne compte plus une rangee de moins',
   (() => { const c = new Card(); c.setConfig({ entity: 'sensor.printer', image: '/local/p.jpg', cartridge_style: 'inside' }); return c.getCardSize(); })(), 4);
-const editorHtml = (cfg) => {
-  const e = new Editor();
-  e.setConfig({ entity: 'sensor.printer', ...cfg });
-  e.hass = makeHass('idle');
-  return e._root ? e._root.innerHTML : '';
-};
 check('sans photo, "dans l\'imprimante" est toujours propose dans l\'editeur',
   /value="inside"/.test(editorHtml({})), true);
 check('avec une photo, il disparait de l\'editeur',

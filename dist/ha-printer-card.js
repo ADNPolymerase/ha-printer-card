@@ -1,4 +1,4 @@
-const CARD_VERSION = "1.8.0";
+const CARD_VERSION = "1.8.1";
 
 console.info(
   "%c HA-PRINTER-CARD %c v" + CARD_VERSION + " ",
@@ -43,6 +43,7 @@ const T = {
     counters_align: "Counter alignment", align_left: "Left", align_center: "Centred",
     name_position: "Name position", pos_below: "Below the illustration", pos_top: "Top line, next to the socket",
     cartridge_position: "Cartridge position", cart_below: "Below the picture", cart_above: "Above the picture", cart_left: "Left of the picture", cart_right: "Right of the picture", cart_overlay: "On the picture", image_size: "Picture size (px or %)", overlay_x: "Horizontal position on the picture (%)", overlay_y: "Vertical position on the picture (%)",
+    hide_counters: "Counters to hide",
     extras_hint: "Extra entities, one per line (shown under the status)",
     shop_url: "Where to buy cartridges, {ref} is the printer model",
     shop_tip: "Order cartridges",
@@ -89,6 +90,7 @@ const T = {
     counters_align: "Alignement des compteurs", align_left: "\u00c0 gauche", align_center: "Centr\u00e9s",
     name_position: "Position du nom", pos_below: "Sous l'illustration", pos_top: "En haut, \u00e0 c\u00f4t\u00e9 de la prise",
     cartridge_position: "Position des cartouches", cart_below: "Sous l'image", cart_above: "Au-dessus de l'image", cart_left: "\u00c0 gauche de l'image", cart_right: "\u00c0 droite de l'image", cart_overlay: "Sur l'image", image_size: "Taille de l'image (px ou %)", overlay_x: "Position horizontale sur l'image (%)", overlay_y: "Position verticale sur l'image (%)",
+    hide_counters: "Compteurs \u00e0 masquer",
     extras_hint: "Entit\u00e9s suppl\u00e9mentaires, une par ligne (affich\u00e9es sous l'\u00e9tat)",
     shop_url: "O\u00f9 acheter les cartouches, {ref} est le mod\u00e8le de l'imprimante",
     shop_tip: "Commander des cartouches",
@@ -135,6 +137,7 @@ const T = {
     counters_align: "Ausrichtung der Z\u00e4hler", align_left: "Links", align_center: "Zentriert",
     name_position: "Position des Namens", pos_below: "Unter der Abbildung", pos_top: "Oben, neben der Steckdose",
     cartridge_position: "Position der Patronen", cart_below: "Unter dem Bild", cart_above: "\u00dcber dem Bild", cart_left: "Links vom Bild", cart_right: "Rechts vom Bild", cart_overlay: "Auf dem Bild", image_size: "Bildgr\u00f6\u00dfe (px oder %)", overlay_x: "Horizontale Position auf dem Bild (%)", overlay_y: "Vertikale Position auf dem Bild (%)",
+    hide_counters: "Auszublendende Z\u00e4hler",
     extras_hint: "Zus\u00e4tzliche Entit\u00e4ten, eine pro Zeile (unter dem Status)",
     shop_url: "Wo Patronen kaufen, {ref} ist das Druckermodell",
     shop_tip: "Patronen bestellen",
@@ -181,6 +184,7 @@ const T = {
     counters_align: "Alineaci\u00f3n de los contadores", align_left: "A la izquierda", align_center: "Centrados",
     name_position: "Posici\u00f3n del nombre", pos_below: "Debajo de la ilustraci\u00f3n", pos_top: "Arriba, junto al enchufe",
     cartridge_position: "Posici\u00f3n de los cartuchos", cart_below: "Debajo de la imagen", cart_above: "Encima de la imagen", cart_left: "A la izquierda de la imagen", cart_right: "A la derecha de la imagen", cart_overlay: "Sobre la imagen", image_size: "Tama\u00f1o de la imagen (px o %)", overlay_x: "Posici\u00f3n horizontal sobre la imagen (%)", overlay_y: "Posici\u00f3n vertical sobre la imagen (%)",
+    hide_counters: "Contadores que ocultar",
     extras_hint: "Entidades adicionales, una por l\u00ednea (bajo el estado)",
     shop_url: "D\u00f3nde comprar cartuchos, {ref} es el modelo de impresora",
     shop_tip: "Pedir cartuchos",
@@ -227,6 +231,7 @@ const T = {
     counters_align: "Allineamento dei contatori", align_left: "A sinistra", align_center: "Centrati",
     name_position: "Posizione del nome", pos_below: "Sotto l'illustrazione", pos_top: "In alto, accanto alla presa",
     cartridge_position: "Posizione delle cartucce", cart_below: "Sotto l'immagine", cart_above: "Sopra l'immagine", cart_left: "A sinistra dell'immagine", cart_right: "A destra dell'immagine", cart_overlay: "Sull'immagine", image_size: "Dimensione dell'immagine (px o %)", overlay_x: "Posizione orizzontale sull'immagine (%)", overlay_y: "Posizione verticale sull'immagine (%)",
+    hide_counters: "Contatori da nascondere",
     extras_hint: "Entit\u00e0 aggiuntive, una per riga (sotto lo stato)",
     shop_url: "Dove comprare le cartucce, {ref} \u00e8 il modello di stampante",
     shop_tip: "Ordinare cartucce",
@@ -273,6 +278,7 @@ const T = {
     counters_align: "Uitlijning van de tellers", align_left: "Links", align_center: "Gecentreerd",
     name_position: "Positie van de naam", pos_below: "Onder de afbeelding", pos_top: "Bovenaan, naast het stopcontact",
     cartridge_position: "Positie van de cartridges", cart_below: "Onder de afbeelding", cart_above: "Boven de afbeelding", cart_left: "Links van de afbeelding", cart_right: "Rechts van de afbeelding", cart_overlay: "Op de afbeelding", image_size: "Grootte van de afbeelding (px of %)", overlay_x: "Horizontale positie op de afbeelding (%)", overlay_y: "Verticale positie op de afbeelding (%)",
+    hide_counters: "Te verbergen tellers",
     extras_hint: "Extra entiteiten, \u00e9\u00e9n per regel (onder de status)",
     shop_url: "Waar cartridges kopen, {ref} is het printermodel",
     shop_tip: "Cartridges bestellen",
@@ -319,6 +325,7 @@ const T = {
     counters_align: "Alinhamento dos contadores", align_left: "\u00c0 esquerda", align_center: "Centrados",
     name_position: "Posi\u00e7\u00e3o do nome", pos_below: "Abaixo da ilustra\u00e7\u00e3o", pos_top: "No topo, ao lado da tomada",
     cartridge_position: "Posi\u00e7\u00e3o dos cartuchos", cart_below: "Abaixo da imagem", cart_above: "Acima da imagem", cart_left: "\u00c0 esquerda da imagem", cart_right: "\u00c0 direita da imagem", cart_overlay: "Sobre a imagem", image_size: "Tamanho da imagem (px ou %)", overlay_x: "Posi\u00e7\u00e3o horizontal sobre a imagem (%)", overlay_y: "Posi\u00e7\u00e3o vertical sobre a imagem (%)",
+    hide_counters: "Contadores a ocultar",
     extras_hint: "Entidades adicionais, uma por linha (abaixo do estado)",
     shop_url: "Onde comprar tinteiros, {ref} \u00e9 o modelo da impressora",
     shop_tip: "Encomendar tinteiros",
@@ -365,6 +372,7 @@ const T = {
     counters_align: "R\u00e4knarnas justering", align_left: "V\u00e4nster", align_center: "Centrerade",
     name_position: "Namnets placering", pos_below: "Under bilden", pos_top: "\u00d6verst, bredvid uttaget",
     cartridge_position: "Patronernas placering", cart_below: "Under bilden", cart_above: "Ovanf\u00f6r bilden", cart_left: "Till v\u00e4nster om bilden", cart_right: "Till h\u00f6ger om bilden", cart_overlay: "P\u00e5 bilden", image_size: "Bildstorlek (px eller %)", overlay_x: "Horisontell position p\u00e5 bilden (%)", overlay_y: "Vertikal position p\u00e5 bilden (%)",
+    hide_counters: "R\u00e4knare att d\u00f6lja",
     extras_hint: "Extra entiteter, en per rad (under statusen)",
     shop_url: "Var patroner k\u00f6ps, {ref} \u00e4r skrivarmodellen",
     shop_tip: "Best\u00e4ll patroner",
@@ -411,6 +419,7 @@ const T = {
     counters_align: "Justering av tellere", align_left: "Venstre", align_center: "Sentrert",
     name_position: "Navnets plassering", pos_below: "Under illustrasjonen", pos_top: "\u00d8verst, ved siden av stikkontakten",
     cartridge_position: "Patronenes plassering", cart_below: "Under bildet", cart_above: "Over bildet", cart_left: "Til venstre for bildet", cart_right: "Til h\u00f8yre for bildet", cart_overlay: "P\u00e5 bildet", image_size: "Bildest\u00f8rrelse (px eller %)", overlay_x: "Vannrett posisjon p\u00e5 bildet (%)", overlay_y: "Loddrett posisjon p\u00e5 bildet (%)",
+    hide_counters: "Tellere som skal skjules",
     extras_hint: "Ekstra entiteter, \u00e9n per linje (under statusen)",
     shop_url: "Hvor patroner kj\u00f8pes, {ref} er skrivermodellen",
     shop_tip: "Bestill patroner",
@@ -457,6 +466,7 @@ const T = {
     counters_align: "Justering af t\u00e6llere", align_left: "Venstre", align_center: "Centreret",
     name_position: "Navnets placering", pos_below: "Under illustrationen", pos_top: "\u00d8verst, ved siden af stikkontakten",
     cartridge_position: "Patronernes placering", cart_below: "Under billedet", cart_above: "Over billedet", cart_left: "Til venstre for billedet", cart_right: "Til h\u00f8jre for billedet", cart_overlay: "P\u00e5 billedet", image_size: "Billedst\u00f8rrelse (px eller %)", overlay_x: "Vandret position p\u00e5 billedet (%)", overlay_y: "Lodret position p\u00e5 billedet (%)",
+    hide_counters: "T\u00e6llere der skal skjules",
     extras_hint: "Ekstra entiteter, \u00e9n pr. linje (under status)",
     shop_url: "Hvor patroner k\u00f8bes, {ref} er printermodellen",
     shop_tip: "Bestil patroner",
@@ -503,6 +513,7 @@ const T = {
     counters_align: "Wyr\u00f3wnanie licznik\u00f3w", align_left: "Do lewej", align_center: "Wy\u015brodkowane",
     name_position: "Pozycja nazwy", pos_below: "Pod ilustracj\u0105", pos_top: "U g\u00f3ry, obok gniazdka",
     cartridge_position: "Po\u0142o\u017cenie kartrid\u017cy", cart_below: "Pod obrazem", cart_above: "Nad obrazem", cart_left: "Po lewej stronie obrazu", cart_right: "Po prawej stronie obrazu", cart_overlay: "Na obrazie", image_size: "Rozmiar obrazu (px lub %)", overlay_x: "Po\u0142o\u017cenie w poziomie na obrazie (%)", overlay_y: "Po\u0142o\u017cenie w pionie na obrazie (%)",
+    hide_counters: "Liczniki do ukrycia",
     extras_hint: "Dodatkowe encje, jedna w wierszu (pod stanem)",
     shop_url: "Gdzie kupi\u0107 kartrid\u017ce, {ref} to model drukarki",
     shop_tip: "Zam\u00f3w kartrid\u017ce",
@@ -549,6 +560,7 @@ const T = {
     counters_align: "\u0412\u044b\u0440\u0430\u0432\u043d\u0438\u0432\u0430\u043d\u0438\u0435 \u0441\u0447\u0451\u0442\u0447\u0438\u043a\u043e\u0432", align_left: "\u041f\u043e \u043b\u0435\u0432\u043e\u043c\u0443 \u043a\u0440\u0430\u044e", align_center: "\u041f\u043e \u0446\u0435\u043d\u0442\u0440\u0443",
     name_position: "\u041f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u044f", pos_below: "\u041f\u043e\u0434 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0435\u043c", pos_top: "\u0421\u0432\u0435\u0440\u0445\u0443, \u0440\u044f\u0434\u043e\u043c \u0441 \u0440\u043e\u0437\u0435\u0442\u043a\u043e\u0439",
     cartridge_position: "\u041f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u043a\u0430\u0440\u0442\u0440\u0438\u0434\u0436\u0435\u0439", cart_below: "\u041f\u043e\u0434 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0435\u043c", cart_above: "\u041d\u0430\u0434 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0435\u043c", cart_left: "\u0421\u043b\u0435\u0432\u0430 \u043e\u0442 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u044f", cart_right: "\u0421\u043f\u0440\u0430\u0432\u0430 \u043e\u0442 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u044f", cart_overlay: "\u041d\u0430 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0438", image_size: "\u0420\u0430\u0437\u043c\u0435\u0440 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u044f (px \u0438\u043b\u0438 %)", overlay_x: "\u041f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u043f\u043e \u0433\u043e\u0440\u0438\u0437\u043e\u043d\u0442\u0430\u043b\u0438 \u043d\u0430 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0438 (%)", overlay_y: "\u041f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u043f\u043e \u0432\u0435\u0440\u0442\u0438\u043a\u0430\u043b\u0438 \u043d\u0430 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0438 (%)",
+    hide_counters: "\u0421\u043a\u0440\u044b\u0442\u044c \u0441\u0447\u0451\u0442\u0447\u0438\u043a\u0438",
     extras_hint: "\u0414\u043e\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0435 \u043e\u0431\u044a\u0435\u043a\u0442\u044b, \u043f\u043e \u043e\u0434\u043d\u043e\u043c\u0443 \u0432 \u0441\u0442\u0440\u043e\u043a\u0435 (\u043f\u043e\u0434 \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u0435\u043c)",
     shop_url: "\u0413\u0434\u0435 \u043a\u0443\u043f\u0438\u0442\u044c \u043a\u0430\u0440\u0442\u0440\u0438\u0434\u0436\u0438, {ref} \u2014 \u043c\u043e\u0434\u0435\u043b\u044c \u043f\u0440\u0438\u043d\u0442\u0435\u0440\u0430",
     shop_tip: "\u0417\u0430\u043a\u0430\u0437\u0430\u0442\u044c \u043a\u0430\u0440\u0442\u0440\u0438\u0434\u0436\u0438",
@@ -595,6 +607,7 @@ const T = {
     counters_align: "\u8ba1\u6570\u5668\u5bf9\u9f50", align_left: "\u5de6\u5bf9\u9f50", align_center: "\u5c45\u4e2d",
     name_position: "\u540d\u79f0\u4f4d\u7f6e", pos_below: "\u56fe\u793a\u4e0b\u65b9", pos_top: "\u9876\u90e8\uff0c\u63d2\u5ea7\u65c1",
     cartridge_position: "\u58a8\u76d2\u4f4d\u7f6e", cart_below: "\u56fe\u7247\u4e0b\u65b9", cart_above: "\u56fe\u7247\u4e0a\u65b9", cart_left: "\u56fe\u7247\u5de6\u4fa7", cart_right: "\u56fe\u7247\u53f3\u4fa7", cart_overlay: "\u56fe\u7247\u4e0a", image_size: "\u56fe\u7247\u5927\u5c0f\uff08px \u6216 %\uff09", overlay_x: "\u5728\u56fe\u7247\u4e0a\u7684\u6c34\u5e73\u4f4d\u7f6e\uff08%\uff09", overlay_y: "\u5728\u56fe\u7247\u4e0a\u7684\u5782\u76f4\u4f4d\u7f6e\uff08%\uff09",
+    hide_counters: "\u8981\u9690\u85cf\u7684\u8ba1\u6570\u5668",
     extras_hint: "\u989d\u5916\u5b9e\u4f53\uff0c\u6bcf\u884c\u4e00\u4e2a\uff08\u663e\u793a\u5728\u72b6\u6001\u4e0b\u65b9\uff09",
     shop_url: "\u5728\u54ea\u91cc\u8d2d\u4e70\u58a8\u76d2\uff0c{ref} \u4e3a\u6253\u5370\u673a\u578b\u53f7",
     shop_tip: "\u8ba2\u8d2d\u58a8\u76d2",
@@ -1371,6 +1384,17 @@ function counterFunction(deviceName, hay) {
   return "print";
 }
 
+const COUNTER_ROWS = ["print", "scan", "copy", "fax"];
+
+// The rows someone never uses, a fax above all, without having to list every
+// other counter by hand to leave that one out (asked for on issue #9). A lone
+// value is accepted as well as a list, and an unknown word hides nothing.
+function hiddenCounters(cfg) {
+  return [].concat(cfg.hide_counters || [])
+    .map((v) => String(v).trim().toLowerCase())
+    .filter((v) => COUNTER_ROWS.includes(v));
+}
+
 function readCounters(hass, cfg) {
   const printerName = printerLabel(hass, cfg);
   const reg = hass.entities || null;
@@ -1425,6 +1449,7 @@ function readCounters(hass, cfg) {
     if (g.bw !== null && g.color !== null && g.total !== null && g.total < g.bw + g.color) g.total = null;
     if (g.total === null && g.bw === null && g.color === null) delete groups[fn];
   }
+  for (const fn of hiddenCounters(cfg)) delete groups[fn];
   return Object.keys(groups).length ? groups : null;
 }
 
@@ -2359,7 +2384,7 @@ class PrinterCard extends HTMLElement {
     // that only prints, on the grounds that a printer obviously prints, but
     // the numbers then float with nothing to hang on and the row reads worse
     // than the table it belongs to.
-    const fnKeys = counters ? ["print", "scan", "copy", "fax"].filter((fn) => counters[fn]) : [];
+    const fnKeys = counters ? COUNTER_ROWS.filter((fn) => counters[fn]) : [];
     const countersMarkup = !counters ? "" : `<div class="counters${cfg.counters_align === "center" ? " mid" : ""}">${fnKeys.map((fn) => {
       const g = counters[fn];
       return `<div class="crow">
@@ -2804,6 +2829,8 @@ class PrinterCardEditor extends HTMLElement {
 .row input[type="text"], .row input[type="number"], .row select, .row textarea { width:100%; box-sizing:border-box; padding:8px; border-radius:6px; border:1px solid var(--divider-color); background:var(--card-background-color); color:var(--primary-text-color); font:inherit; }
 .row textarea { min-height:72px; resize:vertical; font-family:var(--code-font-family, monospace); font-size:12.5px; }
 .row-inline label { display:flex; align-items:center; gap:8px; font-size:13.5px; color:var(--primary-text-color); }
+.row .checks { display:flex; flex-wrap:wrap; gap:6px 16px; }
+.row .checks label { display:flex; align-items:center; gap:6px; margin:0; font-size:13.5px; color:var(--primary-text-color); }
 details { border:1px solid var(--divider-color); border-radius:8px; padding:8px 12px; }
 summary { cursor:pointer; font-size:13.5px; color:var(--secondary-text-color); }
 details .form { padding-top:10px; }
@@ -2897,6 +2924,12 @@ details .form { padding-top:10px; }
                   .map((v) => `<option value="${v}" ${(cfg.counters_align || "left") === v ? "selected" : ""}>${t(hass, "align_" + v)}</option>`)
                   .join("")}
               </select>
+            </div>
+            <div class="row">
+              <label>${t(hass, "hide_counters")}</label>
+              <div class="checks">${COUNTER_ROWS.map((fn) => `
+                <label><input type="checkbox" data-hide-counter="${fn}" ${hiddenCounters(cfg).includes(fn) ? "checked" : ""}/> ${t(hass, "fn_" + fn)}</label>`).join("")}
+              </div>
             </div>
             <div class="row">
               <label>${t(hass, "name_position")}</label>
@@ -3012,6 +3045,14 @@ details .form { padding-top:10px; }
         } else {
           this._set(field, cb.checked ? true : undefined);
         }
+      });
+    });
+    this._root.querySelectorAll("input[data-hide-counter]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const fn = cb.dataset.hideCounter;
+        const hidden = hiddenCounters(this._config);
+        const list = COUNTER_ROWS.filter((v) => (v === fn ? cb.checked : hidden.includes(v)));
+        this._set("hide_counters", list.length ? list : undefined);
       });
     });
     this._root.querySelectorAll("textarea[data-field]").forEach((ta) => {
