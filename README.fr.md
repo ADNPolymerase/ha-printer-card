@@ -92,7 +92,7 @@ Si vous l'aviez installée avant le renommage, le dossier appartient encore à l
 | Option | Description |
 |---|---|
 | `entity` | **Obligatoire.** Le capteur d'état de l'imprimante (`sensor.<imprimante>` de l'intégration `ipp`, `sensor.<imprimante>_status` chez Brother, ou tout capteur portant le statut). |
-| `cartridges` | Capteurs de consommables. Sans cette option, ils sont détectés : même appareil, ou même préfixe d'`entity_id`. Chaque entrée est un identifiant d'entité, ou `{entity, name, color, kind}` pour les imprimantes dont les capteurs ne portent que la référence. |
+| `cartridges` | Capteurs de consommables. Sans cette option, ils sont détectés : même appareil, ou même préfixe d'`entity_id`. Chaque entrée est un identifiant d'entité, ou `{entity, name, color, kind, x, y}` pour les imprimantes dont les capteurs ne portent que la référence. |
 | `counters` | Compteurs de pages, un identifiant d'entité par ligne. Sans cette option, ils sont détectés de la même façon. Les nommer, c'est les imposer : un compteur à l'unité inattendue, ou qui vit hors de l'appareil de l'imprimante parce qu'il vient d'un capteur template, est pris tel quel. Leur nom sert toujours à savoir de quelle fonction ils relèvent et s'ils comptent la couleur ou le noir. |
 | `extra_entities` | Tout ce qui mérite en plus une place sur la carte, une entité par ligne, affiché sous l'état dans l'ordre donné : une durée de fonctionnement, une version de firmware, un niveau wifi. Rien n'est détecté ici, contrairement aux cartouches et aux compteurs : ce que vous listez est ce que vous obtenez. Un nombre est affiché dans votre langue avec son unité, un `timestamp` en date, et une entité qui n'existe pas est ignorée plutôt que dessinée vide. Écrivez `{ entity: sensor.x, name: Uptime }` pour imposer le libellé ; sinon c'est le nom de l'entité, débarrassé du nom de l'imprimante en tête. |
 | `plug_entity` | La prise sur laquelle est l'imprimante (`switch` / `input_boolean`). Coupée = hors ligne, et un bouton Allumer/Éteindre apparaît. |
@@ -105,7 +105,10 @@ Si vous l'aviez installée avant le renommage, le dossier appartient encore à l
 | `shop_url` | Où acheter les cartouches. Dès qu'elle est renseignée, un panier discret apparaît en haut à droite, à côté de la prise. `{ref}` est remplacé par le mot cartouches dans la langue de la carte, suivi de la marque et du modèle lus dans le registre d'appareils et non du nom que vous avez donné à la carte : `https://www.example.com/search?q={ref}` devient une recherche de `Cartouches Canon TS8050 series`. Un modèle sans `{ref}` est pris tel quel, donc un lien direct vers la page de votre machine fonctionne aussi. Le clic sur une cartouche ouvre toujours son historique. `http` et `https` uniquement. |
 | `low_threshold` | Seuil de consommable bas en %. Par défaut 20, ou le `marker_low_level` de l'imprimante s'il est plus haut. Donner l'identifiant d'un `input_number` au lieu d'un nombre et la carte le lit, ce qui permet de régler le seuil au curseur depuis le tableau de bord. Une entité dont l'état n'est pas un nombre compte comme non renseignée et le défaut reprend, plutôt que de faire disparaître l'alerte sans rien dire. |
 | `full_threshold` | Pour un consommable déclaré `kind: waste_fill`, le % au-delà duquel il est signalé plein. Par défaut 90. Accepte aussi l'identifiant d'un `input_number`, comme `low_threshold`. |
-| `image` | Une photo de votre propre machine à la place du dessin : une URL, ou un chemin comme `/local/xp7100.jpg`. Utilisez une image carrée : la case est carrée, c'est le format des photos produit, donc une image carrée la remplit d'un bord à l'autre. Tout autre format est centré dedans, jamais rogné, jamais déformé, et la carte garde sa hauteur dans les deux cas. Elle ne peut pas s'animer, rien ici ne sachant où se trouve la sortie papier de cette imprimante, mais elle porte quand même l'état : un bourrage ou un avertissement y pose un triangle en plein milieu, une imprimante hors ligne est atténuée, et une imprimante qui imprime reçoit un anneau lent autour, dans la couleur de l'état. Un chemin qui ne charge pas retombe sur le dessin. Avec une photo, `cartridge_style: inside` n'est pas disponible et les cartouches passent en dessous. Sur un thème sombre, un PNG à fond transparent rend bien mieux qu'un JPEG sur blanc. |
+| `image` | Une photo de votre propre machine à la place du dessin : une URL, ou un chemin comme `/local/xp7100.jpg`. Utilisez une image carrée : la case est carrée, c'est le format des photos produit, donc une image carrée la remplit d'un bord à l'autre. Tout autre format est centré dedans, jamais rogné, jamais déformé, et la carte garde sa hauteur dans les deux cas. Elle ne peut pas s'animer, rien ici ne sachant où se trouve la sortie papier de cette imprimante, mais elle porte quand même l'état : un bourrage ou un avertissement y pose un triangle en plein milieu, une imprimante hors ligne est atténuée, et une imprimante qui imprime reçoit un anneau lent autour, dans la couleur de l'état. Un chemin qui ne charge pas retombe sur le dessin. Avec une photo, `cartridge_style: inside` n'est pas disponible et les cartouches passent en dessous : utilisez `cartridge_position: overlay` pour les poser dessus. Sur un thème sombre, un PNG à fond transparent rend bien mieux qu'un JPEG sur blanc. |
+| `image_size` | Largeur de l'image, photo ou dessin : un nombre de pixels, ou un pourcentage de la carte comme `80%`. Par défaut : 190 pixels, dans une case carrée. Avec une taille, la photo garde sa propre forme et la carte la suit. |
+| `cartridge_position` | Où vont les cartouches par rapport à l'image : `below` (dessous, par défaut), `above` (au-dessus), `left` (à gauche), `right` (à droite), ou `overlay` pour les poser sur la photo. Sur le dessin, `overlay` équivaut à `cartridge_style: inside`. Les modes compacts l'ignorent. |
+| `overlay_x` / `overlay_y` | Avec `overlay`, la place du groupe sur la photo, en %. `0` colle au bord gauche ou haut, `100` au bord droit ou bas, `50` centre. Par défaut : `50` et `100`, en bas au centre. Une cartouche qui a son propre `x` / `y` dans `cartridges` est posée seule à cet endroit. |
 | `printer_type` | `mfp` (défaut), `inkjet`, `laser` ou `office`. |
 | `cartridge_order` | `color` (défaut) garde l'ordre imprimé sur la machine, du noir au jaune. `level` met les plus vides en premier, ce qu'on veut quand la carte est là pour dire quoi racheter. Un consommable qui n'annonce aucun niveau n'a rien sur quoi être trié et passe en dernier. |
 | `counters_align` | `left` (défaut) ou `center`. `center` ne déplace que les chiffres : les noms de fonction gardent leur colonne à gauche, donc les lignes restent alignées entre elles quelle que soit leur longueur. |
@@ -125,6 +128,18 @@ Si vous l'aviez installée avant le renommage, le dossier appartient encore à l
 ```yaml
 type: custom:ha-printer-card
 entity: sensor.hp_color_laserjet_mfp_m277dw
+```
+
+### Les cartouches sur votre propre photo
+
+```yaml
+type: custom:ha-printer-card
+entity: sensor.hp_color_laserjet_mfp_m277dw
+image: /local/printer.jpg
+image_size: 100%
+cartridge_position: overlay
+overlay_x: 50
+overlay_y: 100
 ```
 
 ### Complet

@@ -1,4 +1,4 @@
-const CARD_VERSION = "1.7.1";
+const CARD_VERSION = "1.8.0";
 
 console.info(
   "%c HA-PRINTER-CARD %c v" + CARD_VERSION + " ",
@@ -42,6 +42,7 @@ const T = {
     counters_hint: "Counters, one entity per line (empty = automatic)",
     counters_align: "Counter alignment", align_left: "Left", align_center: "Centred",
     name_position: "Name position", pos_below: "Below the illustration", pos_top: "Top line, next to the socket",
+    cartridge_position: "Cartridge position", cart_below: "Below the picture", cart_above: "Above the picture", cart_left: "Left of the picture", cart_right: "Right of the picture", cart_overlay: "On the picture", image_size: "Picture size (px or %)", overlay_x: "Horizontal position on the picture (%)", overlay_y: "Vertical position on the picture (%)",
     extras_hint: "Extra entities, one per line (shown under the status)",
     shop_url: "Where to buy cartridges, {ref} is the printer model",
     shop_tip: "Order cartridges",
@@ -87,6 +88,7 @@ const T = {
     counters_hint: "Compteurs, une entit\u00e9 par ligne (vide = automatique)",
     counters_align: "Alignement des compteurs", align_left: "\u00c0 gauche", align_center: "Centr\u00e9s",
     name_position: "Position du nom", pos_below: "Sous l'illustration", pos_top: "En haut, \u00e0 c\u00f4t\u00e9 de la prise",
+    cartridge_position: "Position des cartouches", cart_below: "Sous l'image", cart_above: "Au-dessus de l'image", cart_left: "\u00c0 gauche de l'image", cart_right: "\u00c0 droite de l'image", cart_overlay: "Sur l'image", image_size: "Taille de l'image (px ou %)", overlay_x: "Position horizontale sur l'image (%)", overlay_y: "Position verticale sur l'image (%)",
     extras_hint: "Entit\u00e9s suppl\u00e9mentaires, une par ligne (affich\u00e9es sous l'\u00e9tat)",
     shop_url: "O\u00f9 acheter les cartouches, {ref} est le mod\u00e8le de l'imprimante",
     shop_tip: "Commander des cartouches",
@@ -132,6 +134,7 @@ const T = {
     counters_hint: "Z\u00e4hler, eine Entit\u00e4t pro Zeile (leer = automatisch)",
     counters_align: "Ausrichtung der Z\u00e4hler", align_left: "Links", align_center: "Zentriert",
     name_position: "Position des Namens", pos_below: "Unter der Abbildung", pos_top: "Oben, neben der Steckdose",
+    cartridge_position: "Position der Patronen", cart_below: "Unter dem Bild", cart_above: "\u00dcber dem Bild", cart_left: "Links vom Bild", cart_right: "Rechts vom Bild", cart_overlay: "Auf dem Bild", image_size: "Bildgr\u00f6\u00dfe (px oder %)", overlay_x: "Horizontale Position auf dem Bild (%)", overlay_y: "Vertikale Position auf dem Bild (%)",
     extras_hint: "Zus\u00e4tzliche Entit\u00e4ten, eine pro Zeile (unter dem Status)",
     shop_url: "Wo Patronen kaufen, {ref} ist das Druckermodell",
     shop_tip: "Patronen bestellen",
@@ -177,6 +180,7 @@ const T = {
     counters_hint: "Contadores, una entidad por l\u00ednea (vac\u00edo = autom\u00e1tico)",
     counters_align: "Alineaci\u00f3n de los contadores", align_left: "A la izquierda", align_center: "Centrados",
     name_position: "Posici\u00f3n del nombre", pos_below: "Debajo de la ilustraci\u00f3n", pos_top: "Arriba, junto al enchufe",
+    cartridge_position: "Posici\u00f3n de los cartuchos", cart_below: "Debajo de la imagen", cart_above: "Encima de la imagen", cart_left: "A la izquierda de la imagen", cart_right: "A la derecha de la imagen", cart_overlay: "Sobre la imagen", image_size: "Tama\u00f1o de la imagen (px o %)", overlay_x: "Posici\u00f3n horizontal sobre la imagen (%)", overlay_y: "Posici\u00f3n vertical sobre la imagen (%)",
     extras_hint: "Entidades adicionales, una por l\u00ednea (bajo el estado)",
     shop_url: "D\u00f3nde comprar cartuchos, {ref} es el modelo de impresora",
     shop_tip: "Pedir cartuchos",
@@ -222,6 +226,7 @@ const T = {
     counters_hint: "Contatori, una entit\u00e0 per riga (vuoto = automatico)",
     counters_align: "Allineamento dei contatori", align_left: "A sinistra", align_center: "Centrati",
     name_position: "Posizione del nome", pos_below: "Sotto l'illustrazione", pos_top: "In alto, accanto alla presa",
+    cartridge_position: "Posizione delle cartucce", cart_below: "Sotto l'immagine", cart_above: "Sopra l'immagine", cart_left: "A sinistra dell'immagine", cart_right: "A destra dell'immagine", cart_overlay: "Sull'immagine", image_size: "Dimensione dell'immagine (px o %)", overlay_x: "Posizione orizzontale sull'immagine (%)", overlay_y: "Posizione verticale sull'immagine (%)",
     extras_hint: "Entit\u00e0 aggiuntive, una per riga (sotto lo stato)",
     shop_url: "Dove comprare le cartucce, {ref} \u00e8 il modello di stampante",
     shop_tip: "Ordinare cartucce",
@@ -267,6 +272,7 @@ const T = {
     counters_hint: "Tellers, \u00e9\u00e9n entiteit per regel (leeg = automatisch)",
     counters_align: "Uitlijning van de tellers", align_left: "Links", align_center: "Gecentreerd",
     name_position: "Positie van de naam", pos_below: "Onder de afbeelding", pos_top: "Bovenaan, naast het stopcontact",
+    cartridge_position: "Positie van de cartridges", cart_below: "Onder de afbeelding", cart_above: "Boven de afbeelding", cart_left: "Links van de afbeelding", cart_right: "Rechts van de afbeelding", cart_overlay: "Op de afbeelding", image_size: "Grootte van de afbeelding (px of %)", overlay_x: "Horizontale positie op de afbeelding (%)", overlay_y: "Verticale positie op de afbeelding (%)",
     extras_hint: "Extra entiteiten, \u00e9\u00e9n per regel (onder de status)",
     shop_url: "Waar cartridges kopen, {ref} is het printermodel",
     shop_tip: "Cartridges bestellen",
@@ -312,6 +318,7 @@ const T = {
     counters_hint: "Contadores, uma entidade por linha (vazio = autom\u00e1tico)",
     counters_align: "Alinhamento dos contadores", align_left: "\u00c0 esquerda", align_center: "Centrados",
     name_position: "Posi\u00e7\u00e3o do nome", pos_below: "Abaixo da ilustra\u00e7\u00e3o", pos_top: "No topo, ao lado da tomada",
+    cartridge_position: "Posi\u00e7\u00e3o dos cartuchos", cart_below: "Abaixo da imagem", cart_above: "Acima da imagem", cart_left: "\u00c0 esquerda da imagem", cart_right: "\u00c0 direita da imagem", cart_overlay: "Sobre a imagem", image_size: "Tamanho da imagem (px ou %)", overlay_x: "Posi\u00e7\u00e3o horizontal sobre a imagem (%)", overlay_y: "Posi\u00e7\u00e3o vertical sobre a imagem (%)",
     extras_hint: "Entidades adicionais, uma por linha (abaixo do estado)",
     shop_url: "Onde comprar tinteiros, {ref} \u00e9 o modelo da impressora",
     shop_tip: "Encomendar tinteiros",
@@ -357,6 +364,7 @@ const T = {
     counters_hint: "R\u00e4knare, en entitet per rad (tomt = automatiskt)",
     counters_align: "R\u00e4knarnas justering", align_left: "V\u00e4nster", align_center: "Centrerade",
     name_position: "Namnets placering", pos_below: "Under bilden", pos_top: "\u00d6verst, bredvid uttaget",
+    cartridge_position: "Patronernas placering", cart_below: "Under bilden", cart_above: "Ovanf\u00f6r bilden", cart_left: "Till v\u00e4nster om bilden", cart_right: "Till h\u00f6ger om bilden", cart_overlay: "P\u00e5 bilden", image_size: "Bildstorlek (px eller %)", overlay_x: "Horisontell position p\u00e5 bilden (%)", overlay_y: "Vertikal position p\u00e5 bilden (%)",
     extras_hint: "Extra entiteter, en per rad (under statusen)",
     shop_url: "Var patroner k\u00f6ps, {ref} \u00e4r skrivarmodellen",
     shop_tip: "Best\u00e4ll patroner",
@@ -402,6 +410,7 @@ const T = {
     counters_hint: "Tellere, \u00e9n entitet per linje (tom = automatisk)",
     counters_align: "Justering av tellere", align_left: "Venstre", align_center: "Sentrert",
     name_position: "Navnets plassering", pos_below: "Under illustrasjonen", pos_top: "\u00d8verst, ved siden av stikkontakten",
+    cartridge_position: "Patronenes plassering", cart_below: "Under bildet", cart_above: "Over bildet", cart_left: "Til venstre for bildet", cart_right: "Til h\u00f8yre for bildet", cart_overlay: "P\u00e5 bildet", image_size: "Bildest\u00f8rrelse (px eller %)", overlay_x: "Vannrett posisjon p\u00e5 bildet (%)", overlay_y: "Loddrett posisjon p\u00e5 bildet (%)",
     extras_hint: "Ekstra entiteter, \u00e9n per linje (under statusen)",
     shop_url: "Hvor patroner kj\u00f8pes, {ref} er skrivermodellen",
     shop_tip: "Bestill patroner",
@@ -447,6 +456,7 @@ const T = {
     counters_hint: "T\u00e6llere, \u00e9n entitet pr. linje (tom = automatisk)",
     counters_align: "Justering af t\u00e6llere", align_left: "Venstre", align_center: "Centreret",
     name_position: "Navnets placering", pos_below: "Under illustrationen", pos_top: "\u00d8verst, ved siden af stikkontakten",
+    cartridge_position: "Patronernes placering", cart_below: "Under billedet", cart_above: "Over billedet", cart_left: "Til venstre for billedet", cart_right: "Til h\u00f8jre for billedet", cart_overlay: "P\u00e5 billedet", image_size: "Billedst\u00f8rrelse (px eller %)", overlay_x: "Vandret position p\u00e5 billedet (%)", overlay_y: "Lodret position p\u00e5 billedet (%)",
     extras_hint: "Ekstra entiteter, \u00e9n pr. linje (under status)",
     shop_url: "Hvor patroner k\u00f8bes, {ref} er printermodellen",
     shop_tip: "Bestil patroner",
@@ -492,6 +502,7 @@ const T = {
     counters_hint: "Liczniki, jedna encja na wiersz (puste = automatycznie)",
     counters_align: "Wyr\u00f3wnanie licznik\u00f3w", align_left: "Do lewej", align_center: "Wy\u015brodkowane",
     name_position: "Pozycja nazwy", pos_below: "Pod ilustracj\u0105", pos_top: "U g\u00f3ry, obok gniazdka",
+    cartridge_position: "Po\u0142o\u017cenie kartrid\u017cy", cart_below: "Pod obrazem", cart_above: "Nad obrazem", cart_left: "Po lewej stronie obrazu", cart_right: "Po prawej stronie obrazu", cart_overlay: "Na obrazie", image_size: "Rozmiar obrazu (px lub %)", overlay_x: "Po\u0142o\u017cenie w poziomie na obrazie (%)", overlay_y: "Po\u0142o\u017cenie w pionie na obrazie (%)",
     extras_hint: "Dodatkowe encje, jedna w wierszu (pod stanem)",
     shop_url: "Gdzie kupi\u0107 kartrid\u017ce, {ref} to model drukarki",
     shop_tip: "Zam\u00f3w kartrid\u017ce",
@@ -537,6 +548,7 @@ const T = {
     counters_hint: "\u0421\u0447\u0451\u0442\u0447\u0438\u043a\u0438, \u043e\u0434\u043d\u0430 \u0441\u0443\u0449\u043d\u043e\u0441\u0442\u044c \u043d\u0430 \u0441\u0442\u0440\u043e\u043a\u0443 (\u043f\u0443\u0441\u0442\u043e = \u0430\u0432\u0442\u043e\u043c\u0430\u0442\u0438\u0447\u0435\u0441\u043a\u0438)",
     counters_align: "\u0412\u044b\u0440\u0430\u0432\u043d\u0438\u0432\u0430\u043d\u0438\u0435 \u0441\u0447\u0451\u0442\u0447\u0438\u043a\u043e\u0432", align_left: "\u041f\u043e \u043b\u0435\u0432\u043e\u043c\u0443 \u043a\u0440\u0430\u044e", align_center: "\u041f\u043e \u0446\u0435\u043d\u0442\u0440\u0443",
     name_position: "\u041f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u043d\u0430\u0437\u0432\u0430\u043d\u0438\u044f", pos_below: "\u041f\u043e\u0434 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0435\u043c", pos_top: "\u0421\u0432\u0435\u0440\u0445\u0443, \u0440\u044f\u0434\u043e\u043c \u0441 \u0440\u043e\u0437\u0435\u0442\u043a\u043e\u0439",
+    cartridge_position: "\u041f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u043a\u0430\u0440\u0442\u0440\u0438\u0434\u0436\u0435\u0439", cart_below: "\u041f\u043e\u0434 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0435\u043c", cart_above: "\u041d\u0430\u0434 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0435\u043c", cart_left: "\u0421\u043b\u0435\u0432\u0430 \u043e\u0442 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u044f", cart_right: "\u0421\u043f\u0440\u0430\u0432\u0430 \u043e\u0442 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u044f", cart_overlay: "\u041d\u0430 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0438", image_size: "\u0420\u0430\u0437\u043c\u0435\u0440 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u044f (px \u0438\u043b\u0438 %)", overlay_x: "\u041f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u043f\u043e \u0433\u043e\u0440\u0438\u0437\u043e\u043d\u0442\u0430\u043b\u0438 \u043d\u0430 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0438 (%)", overlay_y: "\u041f\u043e\u043b\u043e\u0436\u0435\u043d\u0438\u0435 \u043f\u043e \u0432\u0435\u0440\u0442\u0438\u043a\u0430\u043b\u0438 \u043d\u0430 \u0438\u0437\u043e\u0431\u0440\u0430\u0436\u0435\u043d\u0438\u0438 (%)",
     extras_hint: "\u0414\u043e\u043f\u043e\u043b\u043d\u0438\u0442\u0435\u043b\u044c\u043d\u044b\u0435 \u043e\u0431\u044a\u0435\u043a\u0442\u044b, \u043f\u043e \u043e\u0434\u043d\u043e\u043c\u0443 \u0432 \u0441\u0442\u0440\u043e\u043a\u0435 (\u043f\u043e\u0434 \u0441\u043e\u0441\u0442\u043e\u044f\u043d\u0438\u0435\u043c)",
     shop_url: "\u0413\u0434\u0435 \u043a\u0443\u043f\u0438\u0442\u044c \u043a\u0430\u0440\u0442\u0440\u0438\u0434\u0436\u0438, {ref} \u2014 \u043c\u043e\u0434\u0435\u043b\u044c \u043f\u0440\u0438\u043d\u0442\u0435\u0440\u0430",
     shop_tip: "\u0417\u0430\u043a\u0430\u0437\u0430\u0442\u044c \u043a\u0430\u0440\u0442\u0440\u0438\u0434\u0436\u0438",
@@ -582,6 +594,7 @@ const T = {
     counters_hint: "\u8ba1\u6570\u5668\uff0c\u6bcf\u884c\u4e00\u4e2a\u5b9e\u4f53\uff08\u7559\u7a7a\u4e3a\u81ea\u52a8\uff09",
     counters_align: "\u8ba1\u6570\u5668\u5bf9\u9f50", align_left: "\u5de6\u5bf9\u9f50", align_center: "\u5c45\u4e2d",
     name_position: "\u540d\u79f0\u4f4d\u7f6e", pos_below: "\u56fe\u793a\u4e0b\u65b9", pos_top: "\u9876\u90e8\uff0c\u63d2\u5ea7\u65c1",
+    cartridge_position: "\u58a8\u76d2\u4f4d\u7f6e", cart_below: "\u56fe\u7247\u4e0b\u65b9", cart_above: "\u56fe\u7247\u4e0a\u65b9", cart_left: "\u56fe\u7247\u5de6\u4fa7", cart_right: "\u56fe\u7247\u53f3\u4fa7", cart_overlay: "\u56fe\u7247\u4e0a", image_size: "\u56fe\u7247\u5927\u5c0f\uff08px \u6216 %\uff09", overlay_x: "\u5728\u56fe\u7247\u4e0a\u7684\u6c34\u5e73\u4f4d\u7f6e\uff08%\uff09", overlay_y: "\u5728\u56fe\u7247\u4e0a\u7684\u5782\u76f4\u4f4d\u7f6e\uff08%\uff09",
     extras_hint: "\u989d\u5916\u5b9e\u4f53\uff0c\u6bcf\u884c\u4e00\u4e2a\uff08\u663e\u793a\u5728\u72b6\u6001\u4e0b\u65b9\uff09",
     shop_url: "\u5728\u54ea\u91cc\u8d2d\u4e70\u58a8\u76d2\uff0c{ref} \u4e3a\u6253\u5370\u673a\u578b\u53f7",
     shop_tip: "\u8ba2\u8d2d\u58a8\u76d2",
@@ -1062,23 +1075,30 @@ function slugTokens(str) {
 }
 
 // The id carries the machine's name too, and that is where a "Color LaserJet"
-// does the real damage. Walking the characters the id shares with the
-// printer's own entity finds nothing when the two come from different
-// integrations: `sensor.buro_hp_color_laserjet_..._gedruckte_seiten` kept its
-// model name and every counter of that printer read as a colour counter
-// (issue #9). Aligning on the name's own slug instead cuts it down to
-// `gedruckte_seiten`, whatever the seed entity happens to be called, and the
-// character walk stays as the fallback for a printer with no device name.
-function stripIdPrefix(id, printerName, printerEntity) {
+// does the real damage: every counter of that printer read as a colour counter
+// (issue #9). The name's own slug is looked for in the id, whole and anywhere,
+// since Home Assistant writes the area in front of it
+// (`sensor.buro_hp_color_laserjet_..._gedruckte_seiten`), and everything up to
+// its end is cut. A partial match only counts at the very start: further in, a
+// lone "color" is what the counter says about itself. `names` holds the name
+// the device was given and the one it came with, because renaming a device
+// leaves the ids alone. The character walk is the fallback for a printer with
+// no device name.
+function stripIdPrefix(id, names, printerEntity) {
   const words = id.slice(id.indexOf(".") + 1).split("_").filter(Boolean);
-  const ref = slugTokens(printerName);
-  let i = 0;
-  while (i < ref.length && i < words.length - 1 && ref[i] === words[i]) i++;
-  if (i > 0) return words.slice(i).join("_");
+  let cut = 0;
+  for (const ref of names.map(slugTokens)) {
+    for (let at = 0; at < words.length - 1; at++) {
+      let n = 0;
+      while (n < ref.length && at + n < words.length - 1 && ref[n] === words[at + n]) n++;
+      if (n && (at === 0 || n === ref.length)) cut = Math.max(cut, at + n);
+    }
+  }
+  if (cut) return words.slice(cut).join("_");
   let k = 0;
   while (k < id.length && k < printerEntity.length && id[k] === printerEntity[k]) k++;
-  const cut = id.lastIndexOf("_", k);
-  return cut > 0 ? id.slice(cut + 1) : id;
+  const end = id.lastIndexOf("_", k);
+  return end > 0 ? id.slice(end + 1) : id;
 }
 
 // Every friendly name starts with the machine's own name, and a model name is
@@ -1086,9 +1106,12 @@ function stripIdPrefix(id, printerName, printerEntity) {
 // would make every supply a laser unit and every counter a colour counter.
 // So the machine's name comes off before anything is matched, from the label
 // and from the entity id alike.
-function cleanHay(id, friendlyName, printerName, printerEntity) {
+function cleanHay(hass, id, friendlyName, printerName, printerEntity) {
   const name = friendlyName ? stripPrinterName(friendlyName, printerName) : "";
-  return `${name} ${stripIdPrefix(id, printerName, printerEntity)}`;
+  const entry = hass.entities && hass.entities[printerEntity];
+  const device = entry && hass.devices && hass.devices[entry.device_id];
+  const names = [printerName, device && device.name].filter(Boolean);
+  return `${name} ${stripIdPrefix(id, names, printerEntity)}`;
 }
 
 function printerLabel(hass, cfg) {
@@ -1109,7 +1132,7 @@ function autoCartridgeIds(hass, printerEntity, printerName) {
   for (const [id, st] of Object.entries(hass.states)) {
     if (id === printerEntity || !id.startsWith("sensor.")) continue;
     const attrs = (st && st.attributes) || {};
-    const hay = cleanHay(id, attrs.friendly_name, printerName, printerEntity);
+    const hay = cleanHay(hass, id, attrs.friendly_name, printerName, printerEntity);
     const isPercent = attrs.unit_of_measurement === "%" && !SUPPLY_DENY.test(hay);
     if (attrs.marker_type === undefined && !isPercent) continue;
     let rank = 0;
@@ -1180,7 +1203,7 @@ function readCartridges(hass, cfg, memory) {
     // SNMP one publishes the supply's colour, its full description and its
     // type as attributes. Read them before falling back to the name.
     const described = attrs.description ? `${attrs.color || ""} ${attrs.description}` : "";
-    const hay = described || cleanHay(entry.entity, attrs.friendly_name, printerName, cfg.entity);
+    const hay = described || cleanHay(hass, entry.entity, attrs.friendly_name, printerName, cfg.entity);
     const declaredType = attrs.marker_type !== undefined ? attrs.marker_type : attrs.type;
     const kind = entry.kind || (declaredType !== undefined && /toner|ink/i.test(String(declaredType))
       ? "ink"
@@ -1204,6 +1227,9 @@ function readCartridges(hass, cfg, memory) {
         : COLOR_SWATCH[color]) || (entry.color && /^#|^rgb|^var\(/.test(entry.color) ? entry.color : COLOR_SWATCH.other)),
       bands: color === "color" ? TRI_BANDS.map((c) => COLOR_SWATCH[c]) : null,
       name: entry.name || null,
+      // Where this one sits on the picture, when it is placed on its own.
+      x: percentOr(entry.x, null),
+      y: percentOr(entry.y, null),
       // The integration said what this is, so "other" is an answer and not a
       // gap to be filled by the mono-printer guess below.
       described: !!(attrs.description || (Array.isArray(attrs.rgb_color) && attrs.rgb_color.length === 3)),
@@ -1366,7 +1392,7 @@ function readCounters(hass, cfg) {
     const attrs = (st && st.attributes) || {};
     const unit = attrs.unit_of_measurement;
     if (!listed && unit !== undefined && unit !== null && !/^page/i.test(String(unit))) continue;
-    const hay = cleanHay(id, attrs.friendly_name, printerName, cfg.entity);
+    const hay = cleanHay(hass, id, attrs.friendly_name, printerName, cfg.entity);
     if (!listed && (!COUNTER_NAME.test(hay) || COUNTER_DENY.test(hay))) continue;
     let rank = 0;
     let deviceId = null;
@@ -1721,6 +1747,30 @@ function barColumns(count, rows) {
 // the names.
 const BAR_COL_MIN = 150;
 
+const CART_POSITIONS = ["below", "above", "left", "right", "overlay"];
+
+// The picture was 190 pixels wide whatever the card (issue #11). A bare number
+// is pixels, a percentage is of the card, and anything else is ignored rather
+// than written into a style attribute.
+function imageSize(value) {
+  const m = /^\s*(\d+(?:\.\d+)?)\s*(px|%)?\s*$/i.exec(String(value === undefined || value === null ? "" : value));
+  if (!m || !(Number(m[1]) > 0)) return null;
+  return m[2] === "%"
+    ? { css: `${Math.min(100, Number(m[1]))}%`, px: Math.min(100, Number(m[1])) * 3.5 }
+    : { css: `${Math.min(1200, Number(m[1]))}px`, px: Math.min(1200, Number(m[1])) };
+}
+
+function percentOr(value, dflt) {
+  const n = value === undefined || value === null || value === "" ? null : toNumber(value);
+  return n === null ? dflt : Math.max(0, Math.min(100, n));
+}
+
+// Read like background-position: 0 is flush with one edge, 100 with the other
+// and 50 centred, so no value can push the levels off the picture.
+function pinStyle(x, y) {
+  return `left:${x}%;top:${y}%;transform:translate(${-x}%,${-y}%)`;
+}
+
 function inkBay(carts, bay, tappable) {
   if (!carts.length) return "";
   // A photo printer's eight inks laid side by side in a thirty unit bay would
@@ -1972,7 +2022,11 @@ class PrinterCard extends HTMLElement {
     const cfg = this._config || {};
     if (cfg.compact === "side") return 3;
     if (cfg.compact && cfg.compact !== "off") return 2;
-    return cfg.cartridge_style === "inside" && !cfg.image ? 3 : 4;
+    const size = imageSize(cfg.image_size);
+    const taller = size ? Math.max(0, Math.round((size.px - 190) / 50)) : 0;
+    const noRow = ["left", "right", "overlay"].includes(cfg.cartridge_position)
+      || (cfg.cartridge_style === "inside" && !cfg.image);
+    return (noRow ? 3 : 4) + taller;
   }
 
   static getConfigElement() {
@@ -2169,7 +2223,18 @@ class PrinterCard extends HTMLElement {
     const compactMode = cfg.compact === "side" ? "side"
       : cfg.compact && cfg.compact !== "off" ? "icon" : "";
     const isCompact = !!compactMode;
-    const inside = cfg.cartridge_style === "inside" && !isCompact && !photo;
+    // Where the levels go relative to the picture (issue #11). The compact
+    // layouts have their own place for them. On the drawing "overlay" is the
+    // bay the drawing already has, so it means the same as "inside".
+    const position = !isCompact && CART_POSITIONS.includes(cfg.cartridge_position)
+      ? cfg.cartridge_position : "below";
+    const inside = !isCompact && !photo
+      && (cfg.cartridge_style === "inside" || position === "overlay");
+    const overlay = position === "overlay" && !!photo;
+    const beside = !inside && (position === "left" || position === "right");
+    const size = imageSize(cfg.image_size);
+    const overlayX = percentOr(cfg.overlay_x, 50);
+    const overlayY = percentOr(cfg.overlay_y, 100);
     const bars = cfg.cartridge_style === "bars" || isCompact;
     // Only when there is something to show: a plug_entity pointing at an
     // entity that no longer exists would otherwise draw a crossed-out plug,
@@ -2200,20 +2265,45 @@ class PrinterCard extends HTMLElement {
     const clk = tappable ? " clickable" : "";
     const ent = (id) => (tappable && id ? ` data-entity="${escapeHtml(id)}"` : "");
 
-    const barCols = bars ? barColumns(carts.length, cfg.cartridge_rows) : 1;
-    const cartMarkup = carts.length === 0 || inside ? "" : bars
+    const barCols = bars && !beside && !overlay ? barColumns(carts.length, cfg.cartridge_rows) : 1;
+    // Beside the picture there is height and little width: two rows at most,
+    // unless cartridge_rows asks for more.
+    const cartCols = beside && !(Number(cfg.cartridge_rows) >= 1)
+      ? Math.ceil(carts.length / 2) : supplyColumns(carts.length, cfg.cartridge_rows);
+    const cartMarkup = carts.length === 0 || inside || overlay ? "" : bars
       ? `<div class="barbox"><div class="supplies bars${barCols > 1 ? " cols" : ""}">${carts.map((c) => `
           <div class="row-b${clk} ${c.low ? "low" : ""}${c.stale ? " stale" : ""}"${ent(c.entity)} title="${escapeHtml(supplyTitle(hass, c))}">
             <span class="lbl">${escapeHtml(c.label)}</span>
             ${cartridgeBar(c.level, c.swatch, c.bands)}
             <span class="pct">${c.level === null ? "?" : Math.round(c.level)}%</span>
           </div>`).join("")}</div></div>`
-      : `<div class="supplies" style="grid-template-columns:repeat(${supplyColumns(carts.length, cfg.cartridge_rows)},minmax(0,1fr))">${carts.map((c, i) => `
+      : `<div class="supplies" style="grid-template-columns:repeat(${cartCols},minmax(0,1fr))">${carts.map((c, i) => `
           <div class="cart${clk} ${c.low ? "low" : ""}${c.stale ? " stale" : ""}"${ent(c.entity)} title="${escapeHtml(supplyTitle(hass, c))}">
             <span class="wrap">${cartridgeSvg(c.level, c.swatch, i, c.bands)}${c.low ? '<span class="lowdot">!</span>' : ""}</span>
             <span class="pct">${c.level === null ? "?" : Math.round(c.level)}%</span>
             <span class="lbl">${escapeHtml(c.label)}</span>
           </div>`).join("")}</div>`;
+
+    // On a photo the levels sit in one group, and a cartridge that was given
+    // its own x or y leaves the group to be pinned there by itself.
+    const chip = (c, i) => bars
+      ? `<div class="row-b${clk} ${c.low ? "low" : ""}${c.stale ? " stale" : ""}"${ent(c.entity)} title="${escapeHtml(supplyTitle(hass, c))}">
+            <span class="lbl">${escapeHtml(c.label)}</span>
+            ${cartridgeBar(c.level, c.swatch, c.bands)}
+            <span class="pct">${c.level === null ? "?" : Math.round(c.level)}%</span>
+          </div>`
+      : `<div class="cart${clk} ${c.low ? "low" : ""}${c.stale ? " stale" : ""}"${ent(c.entity)} title="${escapeHtml(supplyTitle(hass, c))}">
+            <span class="wrap">${cartridgeSvg(c.level, c.swatch, i, c.bands)}${c.low ? '<span class="lowdot">!</span>' : ""}</span>
+            <span class="pct">${c.level === null ? "?" : Math.round(c.level)}%</span>
+          </div>`;
+    const onPicture = (style, inner) => `<div class="onpic${bars ? " bars" : ""}" style="${style}">${inner}</div>`;
+    const pinned = (c) => c.x !== null || c.y !== null;
+    const grouped = overlay ? carts.map((c, i) => [c, i]).filter(([c]) => !pinned(c)) : [];
+    const overlayMarkup = !overlay ? "" : [
+      grouped.length ? onPicture(pinStyle(overlayX, overlayY), grouped.map(([c, i]) => chip(c, i)).join("")) : "",
+      ...carts.map((c, i) => (pinned(c)
+        ? onPicture(pinStyle(c.x === null ? overlayX : c.x, c.y === null ? overlayY : c.y), chip(c, i)) : "")),
+    ].join("");
 
     // The basket shares the corner with the socket rather than claiming one of
     // its own: both belong top right, and the corner is one absolutely
@@ -2224,7 +2314,11 @@ class PrinterCard extends HTMLElement {
           ${plugOn !== null ? `<ha-icon icon="${plugOn ? "mdi:power-plug" : "mdi:power-plug-off"}"></ha-icon>` : ""}
           ${watts !== null ? `${watts.toFixed(watts >= 100 ? 0 : 1)} W` : ""}
         </span>` : "";
-    const corner = basket || socket ? `<div class="corner">${socket}${basket}</div>` : "";
+    // The corner floats over the empty band beside a small picture. When
+    // something fills that band, it takes a line of its own instead.
+    const crowded = !isCompact && !topName && ((cartMarkup !== "" && (beside || position === "above"))
+      || (size !== null && size.px > 190));
+    const corner = basket || socket ? `<div class="corner${crowded ? " own" : ""}">${socket}${basket}</div>` : "";
 
     const extrasMarkup = extras.length === 0 ? "" : `<div class="extras">${extras.map((e) => `
           <span class="extra${clk}"${ent(e.entity)} title="${escapeHtml(e.label)}">
@@ -2255,7 +2349,10 @@ class PrinterCard extends HTMLElement {
     // only ever drawn in its own list, so there `auto` always stands down and
     // `always` is what brings the line back.
     const alertMode = cfg.alerts || "auto";
-    const sayLowInks = alertMode === "always" || (alertMode !== "never" && cartMarkup === "");
+    // Cartridges on a photo carry no name, so there too the line is what says
+    // which one it is. The bars keep their names.
+    const sayLowInks = alertMode === "always"
+      || (alertMode !== "never" && cartMarkup === "" && !(overlay && bars));
     const sayLowParts = alertMode === "always";
 
     // Every row says what it counts. The label used to be dropped on a machine
@@ -2369,6 +2466,7 @@ ha-card.compact .bottom { align-items:center; flex:1; }
 .corner ha-icon { --mdc-icon-size:16px; }
 .corner .pw { display:flex; align-items:center; gap:5px; }
 .corner .pw.on { color:var(--success-color, #4caf50); }
+.corner.own { position:static; align-self:flex-end; flex-direction:row; align-items:center; margin-bottom:-6px; }
 .shop { display:inline-flex; align-items:center; color:var(--secondary-text-color); text-decoration:none; opacity:.7; }
 .shop ha-icon { --mdc-icon-size:19px; }
 .shop:hover { color:var(--primary-color); opacity:1; }
@@ -2382,7 +2480,41 @@ ha-card.compact .name, ha-card.compact .state, ha-card.compact .msg {
 ha-card.compact button, ha-card.compact .btn { min-width:0; padding:8px 10px; }
 ha-card.compact button span, ha-card.compact .btn span { display:none; }
 ha-card.side .illu, ha-card.side .illu.photo { width:88px; max-width:88px; margin:0; flex:none; }
-ha-card.side .corner { align-self:center; }
+${size ? `
+/* A size of its own lets go of the square slot too: the card then follows the
+   shape of the picture instead of leaving bands above and below it. */
+.illu.sized { width:${size.css}; max-width:100%; aspect-ratio:auto; }
+.photo.sized .frame { width:100%; }
+.photo.sized img { width:100%; max-height:none; }
+ha-card.side .illu.sized { width:${size.css}; max-width:50%; }
+` : ""}${beside ? `
+.top.beside { justify-content:center; }
+.beside .illu { flex:0 1 auto; min-width:0; margin:0; }
+.beside .illu.sized { max-width:68%; }
+.beside > .supplies { flex:0 1 auto; min-width:0; align-content:center; }
+.beside > .barbox { flex:1 1 0; min-width:0; }
+.beside .supplies { gap:10px 6px; }
+.beside .cart { max-width:64px; }
+/* No room for a name, a bar and a level on one line here. */
+.beside .row-b { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; gap:2px 4px; }
+.beside .row-b .lbl, .beside .row-b .pct { width:auto; }
+.beside .row-b .bar { grid-area:2 / 1 / 3 / -1; }
+` : ""}${overlay ? `
+.onpic { position:absolute; display:flex; flex-wrap:wrap; justify-content:center; gap:2px 6px; width:max-content; max-width:100%; box-sizing:border-box; padding:4px 6px; border-radius:8px; background:var(--ha-card-background, var(--card-background-color, #fff)); }
+@supports (background:color-mix(in srgb, red 50%, transparent)) {
+  .onpic { background:color-mix(in srgb, var(--ha-card-background, var(--card-background-color, #fff)) 82%, transparent); }
+}
+.onpic .cart { width:auto; }
+.onpic .cart svg { width:18px; height:32px; }
+.onpic .pct { font-size:11px; }
+.onpic .lowdot { width:12px; height:12px; font-size:9px; line-height:12px; }
+.onpic.bars { flex-direction:column; flex-wrap:nowrap; gap:3px; }
+.onpic .row-b { gap:6px; }
+.onpic .row-b .lbl { width:auto; flex:1 1 auto; min-width:0; }
+.onpic .row-b .bar { flex:none; width:46px; height:6px; }
+.onpic .row-b .pct { width:32px; }
+.photo .overlay { pointer-events:none; }
+` : ""}ha-card.side .corner { align-self:center; }
 ha-card.side button, ha-card.side .btn {
   width:34px; height:34px; padding:0; border-radius:50%; justify-content:center; flex:none;
 }
@@ -2453,17 +2585,20 @@ ${barCols > 1 ? `
       <ha-card class="${norm}${isCompact ? " compact" : ""}${compactMode === "side" ? " side" : ""}">
         ${isCompact || topName ? "" : corner}
         ${headMarkup}
-        <div class="top">
+        ${position === "above" ? cartMarkup : ""}
+        <div class="top${beside && cartMarkup ? " beside" : ""}">
+          ${position === "left" ? cartMarkup : ""}
           ${compactMode === "icon"
             ? `<div class="badge"><ha-icon icon="${STATE_ICONS[norm]}"></ha-icon></div>`
             : photo
-            ? `<div class="illu photo">
+            ? `<div class="illu photo${size ? " sized" : ""}">
                  <div class="frame">
                    <img class="printer-photo" src="${escapeHtml(photo)}" alt="${escapeHtml(name)}"/>
+                   ${overlayMarkup}
                    ${["stopped", "warning"].includes(norm) ? `<span class="overlay"><ha-icon icon="mdi:alert"></ha-icon></span>` : ""}
                  </div>
                </div>`
-            : `<div class="illu">${printerSvg(norm, cfg, inside ? carts : null, noPaper)}</div>`}
+            : `<div class="illu${size ? " sized" : ""}">${printerSvg(norm, cfg, inside ? carts : null, noPaper)}</div>`}
           ${isCompact ? `<div class="bottom">
             <div class="body${clk}"${ent(cfg.entity)}>
               <div class="name">${escapeHtml(name)}</div>
@@ -2474,6 +2609,7 @@ ${barCols > 1 ? `
             ${corner}
             <div class="actions">${buttons}</div>
           </div>` : ""}
+          ${position === "right" ? cartMarkup : ""}
         </div>
         ${isCompact ? "" : `<div class="bottom">
           <div class="body${clk}"${ent(cfg.entity)}>
@@ -2486,7 +2622,7 @@ ${barCols > 1 ? `
         </div>`}
         ${(sayLowInks ? lows : []).map((c) => `<div class="alert"><ha-icon icon="mdi:alert-outline"></ha-icon><span>${t(hass, "alert_low")}${colon(hass)}<span class="ink" style="--pc-ink:${c.swatch}"><b>${escapeHtml(c.label)}</b> ${Math.round(c.level)}%</span></span></div>`).join("")}
         ${(sayLowParts ? lowParts : []).map((c) => `<div class="alert"><ha-icon icon="mdi:wrench-outline"></ha-icon><span>${t(hass, "alert_part")}${colon(hass)}<b>${escapeHtml(c.label)}</b> ${Math.round(c.level)}%</span></div>`).join("")}
-        ${cartMarkup}
+        ${["below", "overlay"].includes(position) ? cartMarkup : ""}
         ${partsMarkup}
         ${countersMarkup}
       </ha-card>`;
@@ -2722,6 +2858,23 @@ details .form { padding-top:10px; }
               <input type="text" data-field="image" placeholder="/local/mon_imprimante.jpg" value="${escapeHtml(cfg.image || "")}" />
             </div>
             <div class="row">
+              <label>${t(hass, "image_size")}</label>
+              <input type="text" data-field="image_size" placeholder="190" value="${escapeHtml(String(cfg.image_size ?? ""))}" />
+            </div>
+            <div class="row">
+              <label>${t(hass, "cartridge_position")}</label>
+              <select data-field="cartridge_position">
+                ${CART_POSITIONS
+                  .map((v) => `<option value="${v}" ${(cfg.cartridge_position || "below") === v ? "selected" : ""}>${t(hass, "cart_" + v)}</option>`)
+                  .join("")}
+              </select>
+            </div>
+            ${[["overlay_x", 50], ["overlay_y", 100]].map(([field, dflt]) => `
+            <div class="row" data-overlay-only ${cfg.cartridge_position === "overlay" ? "" : "hidden"}>
+              <label>${t(hass, field)}</label>
+              <input type="number" min="0" max="100" step="1" data-field="${field}" placeholder="${dflt}" value="${escapeHtml(String(cfg[field] ?? ""))}" />
+            </div>`).join("")}
+            <div class="row">
               <label>${t(hass, "cartridge_order")}</label>
               <select data-field="cartridge_order">
                 ${["color", "level"]
@@ -2840,11 +2993,14 @@ details .form { padding-top:10px; }
         const field = el.dataset.field;
         // Every select has a default -- only store the key when it differs,
         // so the YAML stays as short as what the user actually chose.
-        const dflt = { printer_type: "mfp", cartridge_style: "cartridges", language: "auto", cartridge_rows: "auto", cartridge_order: "color", counters_align: "left", name_position: "below", compact: "off", alerts: "auto" }[field];
+        const dflt = { printer_type: "mfp", cartridge_style: "cartridges", language: "auto", cartridge_rows: "auto", cartridge_order: "color", counters_align: "left", name_position: "below", cartridge_position: "below", compact: "off", alerts: "auto" }[field];
         // compact predates its two extra choices: keep writing true for the
         // icon layout so a card saved by an older editor still reads the same.
         if (field === "compact") return this._set(field, el.value === "off" ? undefined : el.value === "icon" ? true : el.value);
         this._set(field, el.value === dflt ? undefined : el.value);
+        if (field === "cartridge_position") {
+          this._root.querySelectorAll("[data-overlay-only]").forEach((row) => { row.hidden = el.value !== "overlay"; });
+        }
       });
     });
     this._root.querySelectorAll('input[type="checkbox"][data-field]').forEach((cb) => {

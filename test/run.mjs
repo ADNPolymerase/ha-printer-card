@@ -952,6 +952,42 @@ const buroBare = countersLine(render('idle', {
 check('sans libell\u00e9, l\'id nettoy\u00e9 d\u00e9cide seul',
   /<b>166<\/b>[\s\S]*<b>139<\/b>/.test(buroBare), true);
 
+// The reporter's real setup, which the two above missed: the device is NOT
+// called "Büro". Home Assistant writes the area in front of the device name
+// when it builds the id, so the name sits in the middle of it. A renamed
+// device is the same trap the other way round: the ids keep the old name.
+const HP3302 = 'HP Color LaserJet Pro MFP 3302';
+const hpRow = (seed, idPrefix, device, listed) => {
+  const label = device.name_by_user || device.name;
+  const parts = { gedruckte_seiten: [166, 'Gedruckte Seiten'], gedruckte_farbseiten: [139, 'Gedruckte Farbseiten'],
+    gedruckte_schwarz_weiss_seiten: [27, 'Gedruckte Schwarz-Wei\u00df-Seiten'], gescannte_seiten: [108, 'Gescannte Seiten'] };
+  const states = { [seed]: { state: 'idle', attributes: { friendly_name: label } } };
+  const entities = { [seed]: { device_id: 'ipp' } };
+  for (const [suffix, [value, name]] of Object.entries(parts)) {
+    states[idPrefix + suffix] = { state: String(value), attributes: { friendly_name: `${label} ${name}`, unit_of_measurement: 'pages' } };
+    entities[idPrefix + suffix] = { device_id: 'hp' };
+  }
+  const c = new Card();
+  c.setConfig({ entity: seed, ...(listed ? { counters: Object.keys(parts).map((x) => idPrefix + x) } : {}) });
+  c.hass = { states, entities, devices: { ipp: device, hp: device }, language: 'en' };
+  return (markup(c).match(/class="counters[\s\S]*/) || [''])[0].replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+};
+const areaPrefix = 'sensor.buro_hp_color_laserjet_pro_mfp_3302_';
+const wanted = /Printed 166 pages 27 B&W 139 colou?r Scanned 108 pages/i;
+for (const [what, row] of [
+  ['piece devant le nom, compteurs listes', hpRow('sensor.hp_color_laserjet_pro_mfp_3302', areaPrefix, { name: HP3302 }, true)],
+  ['piece devant le nom, compteurs trouves', hpRow('sensor.hp_color_laserjet_pro_mfp_3302', areaPrefix, { name: HP3302 }, false)],
+  ['appareil renomme', hpRow('sensor.drucker', 'sensor.hp_color_laserjet_pro_mfp_3302_', { name: HP3302, name_by_user: 'Drucker' }, true)],
+  ['appareil renomme, piece devant', hpRow('sensor.drucker', areaPrefix, { name: HP3302, name_by_user: 'Drucker' }, true)],
+  ['nom plus long que l\'id', hpRow('sensor.imprimante', 'sensor.hp_color_laserjet_', { name: HP3302 }, true)],
+]) check(what, wanted.test(row) || row, true);
+// Only the whole name is cut out of the middle: a lone "color" there is what
+// the counter says about itself.
+const lone = countersLine(render('idle', { counters: ['sensor.buro_color_pages'] }, {
+  'sensor.buro_color_pages': { state: '139', attributes: {} },
+}, { friendly_name: 'Color LaserJet' }));
+check('un "color" isole au milieu de l\'id reste une couleur', /<b>139<\/b> colou?r/i.test(lone) || lone, true);
+
 // German puts a prefix in front of the verb, and an entity id puts an
 // underscore in front of the token: `\bscan` and `\bfax` matched neither, so
 // both counters were filed as print totals and dropped (issue #10).
@@ -1322,6 +1358,81 @@ failing._render();
 check('une photo qui ne charge pas repasse au dessin',
   /<svg viewBox="0 0 200 150"/.test(markup(failing)), true);
 check('et ne retente pas en boucle', /printer-photo/.test(markup(failing)), false);
+
+// ── Picture size and cartridge position (issue #11) ──────────────────────────
+
+const noCss = (html) => html.replace(/<style>[\s\S]*?<\/style>/g, '');
+const css = (html) => (html.match(/<style>[\s\S]*?<\/style>/) || [''])[0];
+const laid = (cfg, state) => render(state || 'idle', { image: '/local/p.jpg', ...cfg }, TONERS);
+const at = (html, needle) => noCss(html).indexOf(needle);
+const cardSize = (cfg) => { const c = new Card(); c.setConfig({ entity: 'sensor.printer', ...cfg }); return c.getCardSize(); };
+
+check('par defaut les cartouches restent sous l\'image',
+  at(laid({}), 'class="supplies"') > at(laid({}), 'class="body'), true);
+check('above: elles passent avant l\'image',
+  at(laid({ cartridge_position: 'above' }), 'class="supplies"') < at(laid({ cartridge_position: 'above' }), 'printer-photo'), true);
+check('above: une fois et une seule',
+  (noCss(laid({ cartridge_position: 'above' })).match(/class="supplies"/g) || []).length, 1);
+for (const side of ['left', 'right']) {
+  const html = laid({ cartridge_position: side });
+  contains(`${side}: elles partagent la ligne de l'image`, noCss(html), 'class="top beside"');
+  check(`${side}: du bon cote`, at(html, 'class="supplies"') < at(html, 'printer-photo'), side === 'left');
+  check(`${side}: une seule fois`, (noCss(html).match(/class="supplies"/g) || []).length, 1);
+}
+contains('a cote du dessin aussi', noCss(render('idle', { cartridge_position: 'right' }, TONERS)), 'class="top beside"');
+const four = Object.fromEntries(['black', 'cyan', 'magenta', 'yellow'].map((c) => [`sensor.printer_${c}_toner`, pct(50, `${c} toner`)]));
+contains('a cote, quatre cartouches tiennent sur deux rangees',
+  noCss(render('idle', { cartridge_position: 'right' }, four)), 'repeat(2,minmax(0,1fr))');
+contains('cartridge_rows garde la main', noCss(render('idle', { cartridge_position: 'right', cartridge_rows: 1 }, four)),
+  'repeat(4,minmax(0,1fr))');
+check('une position inconnue vaut below', noCss(laid({ cartridge_position: 'nimporte' })), noCss(laid({})));
+
+const over = laid({ cartridge_position: 'overlay' });
+check('overlay: les cartouches sont dans le cadre de la photo',
+  at(over, 'class="onpic"') > at(over, 'printer-photo') && at(over, 'class="onpic"') < at(over, 'class="bottom"'), true);
+check('overlay: plus de rangee ailleurs', /class="supplies/.test(noCss(over)), false);
+contains('overlay: en bas au centre par defaut', noCss(over), 'left:50%;top:100%;transform:translate(-50%,-100%)');
+contains('overlay: x et y deplacent le groupe', noCss(laid({ cartridge_position: 'overlay', overlay_x: 0, overlay_y: 25 })),
+  'left:0%;top:25%;transform:translate(0%,-25%)');
+contains('overlay: une position hors image est ramenee au bord', noCss(laid({ cartridge_position: 'overlay', overlay_x: 400, overlay_y: -9 })),
+  'left:100%;top:0%;');
+contains('overlay: en barres, les noms restent', noCss(laid({ cartridge_position: 'overlay', cartridge_style: 'bars' })), 'class="onpic bars"');
+const pin = noCss(laid({ cartridge_position: 'overlay', cartridges: Object.keys(TONERS).map((e, i) => (i ? e : { entity: e, x: 10, y: 20 })) }));
+contains('une cartouche placee seule quitte le groupe', pin, 'left:10%;top:20%;');
+check('le groupe garde les autres', (pin.match(/class="onpic"/g) || []).length, 2);
+check('aucune cartouche perdue', (pin.match(/class="cart /g) || []).length, Object.keys(TONERS).length);
+// No photo to lie on: the drawing has its own bay for that.
+check('overlay sur le dessin vaut "inside"', noCss(render('idle', { cartridge_position: 'overlay' }, TONERS)),
+  noCss(render('idle', { cartridge_style: 'inside' }, TONERS)));
+check('le compact ignore la position', noCss(laid({ compact: 'side', cartridge_position: 'overlay' })), noCss(laid({ compact: 'side' })));
+
+// On a photo a cartridge has no name, so the alert line is what tells which.
+const lowInk = { 'sensor.printer_cyan_toner': pct(4, 'Cyan toner') };
+const alertIn = (cfg) => /class="alert"/.test(noCss(render('idle', { image: '/local/p.jpg', ...cfg }, lowInk)));
+check('overlay: la ligne d\'alerte nomme la cartouche basse', alertIn({ cartridge_position: 'overlay' }), true);
+check('overlay en barres: elle ferait doublon', alertIn({ cartridge_position: 'overlay', cartridge_style: 'bars' }), false);
+
+contains('image_size: un nombre est en pixels', css(laid({ image_size: 300 })), '.illu.sized { width:300px;');
+contains('image_size: un pourcentage est garde', css(laid({ image_size: '80%' })), '.illu.sized { width:80%;');
+contains('image_size: "240px" aussi', css(laid({ image_size: '240px' })), '.illu.sized { width:240px;');
+contains('image_size: pas plus large que la carte', css(laid({ image_size: '250%' })), '.illu.sized { width:100%;');
+for (const bad of ['red;}body{display:none', '300;color:red', '12em', '-20', '0', 'grand']) {
+  check(`image_size "${bad}" est ignore`, laid({ image_size: bad }), laid({}));
+}
+contains('image_size vaut aussi pour le dessin', noCss(render('idle', { image_size: 300 }, TONERS)), 'class="illu sized"');
+// The socket floats beside a small picture and would sit on top of a wide one.
+const corner = (cfg) => /class="corner own"/.test(noCss(render('idle', { image: '/local/p.jpg', power_entity: 'sensor.w', ...cfg },
+  { ...TONERS, 'sensor.w': { state: '8', attributes: { unit_of_measurement: 'W' } } })));
+check('la prise flotte a cote d\'une petite image', corner({}), false);
+check('elle prend sa ligne au-dessus d\'une grande', corner({ image_size: 300 }), true);
+check('et quand des cartouches occupent le coin', corner({ cartridge_position: 'right' }), true);
+check('dans l\'en-tete elle est deja a part', corner({ image_size: 300, name_position: 'top' }), false);
+check('taille de carte: overlay economise la rangee', cardSize({ image: '/a.jpg', cartridge_position: 'overlay' }), 3);
+check('taille de carte: une grande image compte plus', cardSize({ image: '/a.jpg', image_size: 340 }), 7);
+
+check('editeur: les coordonnees sont cachees sans overlay', (editorHtml({}).match(/data-overlay-only hidden/g) || []).length, 2);
+check('editeur: et visibles avec', /data-overlay-only hidden/.test(editorHtml({ cartridge_position: 'overlay' })), false);
+contains('editeur: la position choisie est selectionnee', editorHtml({ cartridge_position: 'left' }), 'value="left" selected');
 
 // ── Compact mode ─────────────────────────────────────────────────────────────
 
