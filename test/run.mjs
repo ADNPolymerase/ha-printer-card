@@ -492,6 +492,20 @@ check('HP "canceljob"', label(renderHp({}, { 'sensor.hp_statut': { state: 'cance
 check('HP "ready"', label(renderHp({}, { 'sensor.hp_statut': { state: 'ready', attributes: {}, last_changed: '2026-09-02T10:00:00Z' } })), 'Ready');
 check('HP "off"', label(renderHp({}, { 'sensor.hp_statut': { state: 'off', attributes: {}, last_changed: '2026-09-02T10:00:00Z' } })), 'Offline');
 
+// A second integration describing the same machine names its device exactly
+// as the first one does, and nothing else links the two. That identical name
+// used to be turned away, so counters published on the twin device were out
+// of reach and had to be listed by hand (issue #9).
+const hpTwin = renderHp({}, {
+  'sensor.hp_twin_total': pages(20000, `${HP_SEED} Gedruckte Seiten`),
+}, { twin: { name: HP_SEED, via_device_id: null } }, { 'sensor.hp_twin_total': { device_id: 'twin' } });
+contains('un deuxieme appareil du meme nom est bien la meme machine', hpTwin, '20,000');
+// And a machine whose name is the seed plus a number is still a second one.
+const hpTwo = renderHp({}, {
+  'sensor.hp_two_total': pages(20000, `${HP_SEED} 2 Gedruckte Seiten`),
+}, { two: { name: `${HP_SEED} 2`, via_device_id: null } }, { 'sensor.hp_two_total': { device_id: 'two' } });
+check('mais "... 2" reste une autre imprimante', /20,000/.test(hpTwo), false);
+
 // Counters, one row per function.
 const hpRows = [...hp.matchAll(/<div class="crow">([\s\S]*?)<\/div>/g)].map(m => m[1].replace(/\s+/g, ' ').trim());
 check('HP: trois fonctions comptees', hpRows.length, 3);
@@ -903,6 +917,75 @@ for (const [lang, name] of [['en', 'Pages per minute'], ['fr', 'Pages par minute
 contains('un vrai total passe toujours', countersLine(renderDev('idle', {}, {
   'sensor.printer_rate': { state: '1234', attributes: { friendly_name: 'Pages printed' } },
 })), '1,234');
+
+// A model name in the entity id used to decide the slot. `cleanHay` shortened
+// the id only by what it shared with the printer's own entity, so a counter
+// coming from another integration kept `hp_color_laserjet` in the haystack and
+// every counter of that machine read as a colour counter: the total landed
+// under "Colour" and the real colour counter was dropped (issue #9).
+const BURO = 'B\u00fcro HP Color LaserJet Pro MFP 3302';
+const buroId = (suffix) => `sensor.buro_hp_color_laserjet_pro_mfp_3302_${suffix}`;
+const buroCounter = (suffix, value, name) => ({
+  [buroId(suffix)]: { state: String(value), attributes: { friendly_name: `${BURO} ${name}` } },
+});
+const buro = countersLine(render('idle', {
+  counters: [buroId('gedruckte_seiten'), buroId('gedruckte_farbseiten'),
+    buroId('gedruckte_schwarz_weiss_seiten')],
+}, {
+  ...buroCounter('gedruckte_seiten', 166, 'Gedruckte Seiten'),
+  ...buroCounter('gedruckte_farbseiten', 139, 'Gedruckte Farbseiten'),
+  ...buroCounter('gedruckte_schwarz_weiss_seiten', 27, 'Gedruckte Schwarz-Wei\u00df-Seiten'),
+}, { friendly_name: BURO }));
+check('le nom du mod\u00e8le dans l\'id ne fait pas un compteur couleur',
+  /<b>166<\/b>[\s\S]*<b>27<\/b>[\s\S]*<b>139<\/b>/.test(buro), true);
+check('et les trois compteurs sont l\u00e0',
+  (buro.match(/<b>/g) || []).length, 3);
+
+// The same, with no friendly name at all: there is nothing but the id to read,
+// and the printer's name has to come off it.
+const buroBare = countersLine(render('idle', {
+  counters: [buroId('gedruckte_seiten'), buroId('gedruckte_farbseiten')],
+}, {
+  [buroId('gedruckte_seiten')]: { state: '166', attributes: {} },
+  [buroId('gedruckte_farbseiten')]: { state: '139', attributes: {} },
+}, { friendly_name: BURO }));
+check('sans libell\u00e9, l\'id nettoy\u00e9 d\u00e9cide seul',
+  /<b>166<\/b>[\s\S]*<b>139<\/b>/.test(buroBare), true);
+
+// German puts a prefix in front of the verb, and an entity id puts an
+// underscore in front of the token: `\bscan` and `\bfax` matched neither, so
+// both counters were filed as print totals and dropped (issue #10).
+const germanFns = render('idle', {
+  counters: [buroId('gescannte_seiten'), buroId('gefaxte_seiten'), buroId('kopierte_seiten')],
+}, {
+  ...buroCounter('gescannte_seiten', 55, 'Gescannte Seiten'),
+  ...buroCounter('gefaxte_seiten', 12, 'Gefaxte Seiten'),
+  ...buroCounter('kopierte_seiten', 7, 'Kopierte Seiten'),
+}, { friendly_name: BURO });
+contains('"Gescannte Seiten" compte des num\u00e9risations', germanFns, '>Scanned<');
+contains('"Gefaxte Seiten" compte des fax', germanFns, '>Faxed<');
+contains('"Kopierte Seiten" compte toujours des copies', germanFns, '>Copied<');
+check('et aucun des trois ne passe pour une impression',
+  />Printed</.test(germanFns), false);
+
+// An id alone, and the token between two underscores, where `\b` finds no
+// boundary at all: the same shape as `function_bw_print`.
+const idFns = render('idle', {
+  counters: ['sensor.printer_function_scan_pages', 'sensor.printer_function_copy_pages'],
+}, {
+  'sensor.printer_function_scan_pages': { state: '55', attributes: {} },
+  'sensor.printer_function_copy_pages': { state: '7', attributes: {} },
+});
+contains('_scan_ dans un id compte des num\u00e9risations', idFns, '>Scanned<');
+contains('_copy_ dans un id compte des copies', idFns, '>Copied<');
+
+// The word is also glued behind "photo", in French and Italian labels.
+for (const label of ['Photocopies', 'Fotocopie', 'Photocopy pages']) {
+  const line = countersLine(renderDev('idle', { counters: ['sensor.printer_n1'] }, {
+    'sensor.printer_n1': { state: '7', attributes: { unit_of_measurement: 'pages', friendly_name: label } },
+  }));
+  contains(`${label} compte des copies`, line, '>Copied<');
+}
 
 // An integration that names its entities in the dashboard's language leaves
 // nothing English behind: a Chinese printer says \u9875 for page, not "page".

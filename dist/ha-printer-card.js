@@ -1,4 +1,4 @@
-const CARD_VERSION = "1.7.0";
+const CARD_VERSION = "1.7.1";
 
 console.info(
   "%c HA-PRINTER-CARD %c v" + CARD_VERSION + " ",
@@ -1043,15 +1043,42 @@ function deviceScope(hass, printerEntity) {
       if (id === seed || !device) continue;
       if (device.via_device_id === seed) { rank[id] = 1; continue; }
       const name = String(device.name_by_user || device.name || "");
-      if (!seedName || name.length <= seedName.length) continue;
-      if (name.toLowerCase().startsWith(seedName.toLowerCase())) {
-        // "Printer" must not swallow "Printer 2", a second machine.
-        const rest = name.slice(seedName.length).trim();
-        if (rest && !/^\d+$/.test(rest)) rank[id] = 2;
-      }
+      if (!seedName || !name.toLowerCase().startsWith(seedName.toLowerCase())) continue;
+      const rest = name.slice(seedName.length).trim();
+      // Two integrations describing the same machine give it the same name,
+      // and that name is all that links them: neither declares the other its
+      // parent. An identical name was turned away, which is why counters a
+      // printer publishes twice were out of reach (issue #9).
+      if (!rest) { rank[id] = 2; continue; }
+      // "Printer" must not swallow "Printer 2", a second machine.
+      if (!/^\d+$/.test(rest)) rank[id] = 2;
     }
   }
   return rank;
+}
+
+function slugTokens(str) {
+  return stripAccents(String(str || "")).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+}
+
+// The id carries the machine's name too, and that is where a "Color LaserJet"
+// does the real damage. Walking the characters the id shares with the
+// printer's own entity finds nothing when the two come from different
+// integrations: `sensor.buro_hp_color_laserjet_..._gedruckte_seiten` kept its
+// model name and every counter of that printer read as a colour counter
+// (issue #9). Aligning on the name's own slug instead cuts it down to
+// `gedruckte_seiten`, whatever the seed entity happens to be called, and the
+// character walk stays as the fallback for a printer with no device name.
+function stripIdPrefix(id, printerName, printerEntity) {
+  const words = id.slice(id.indexOf(".") + 1).split("_").filter(Boolean);
+  const ref = slugTokens(printerName);
+  let i = 0;
+  while (i < ref.length && i < words.length - 1 && ref[i] === words[i]) i++;
+  if (i > 0) return words.slice(i).join("_");
+  let k = 0;
+  while (k < id.length && k < printerEntity.length && id[k] === printerEntity[k]) k++;
+  const cut = id.lastIndexOf("_", k);
+  return cut > 0 ? id.slice(cut + 1) : id;
 }
 
 // Every friendly name starts with the machine's own name, and a model name is
@@ -1061,12 +1088,7 @@ function deviceScope(hass, printerEntity) {
 // and from the entity id alike.
 function cleanHay(id, friendlyName, printerName, printerEntity) {
   const name = friendlyName ? stripPrinterName(friendlyName, printerName) : "";
-  let shortId = id;
-  let i = 0;
-  while (i < id.length && i < printerEntity.length && id[i] === printerEntity[i]) i++;
-  const cut = id.lastIndexOf("_", i);
-  if (cut > 0) shortId = id.slice(cut + 1);
-  return `${name} ${shortId}`;
+  return `${name} ${stripIdPrefix(id, printerName, printerEntity)}`;
 }
 
 function printerLabel(hass, cfg) {
@@ -1307,10 +1329,14 @@ const COUNTER_COLOR = /colou?r|couleur|farb|kleur|colore|kolor|\u0446\u0432\u043
 // itself into a Printer, a Scanner and a Copy device says so in the device
 // name. That beats the entity name, which on HP's copy unit still mentions
 // the scanner glass.
+// `\b` fails on both sides here: German puts a prefix in front of the verb
+// ("gescannte", "gefaxte") and an entity id puts an underscore in front of
+// the token, which is a word character, so `_scan_` has no boundary at all
+// (issue #10). Only the copy line escaped it, by matching the stem `kopi`.
 const COUNTER_FUNCTIONS = [
-  ["scan", /\bscan|numeris|digitaliza|scansion|skann|\u626b\u63cf/i],
-  ["copy", /\bcopy|copie|kopi|copia|\u590d\u5370/i],
-  ["fax", /\bfax|telecopi|\u4f20\u771f/i],
+  ["scan", /(^|[^a-z])(ge)?scan|numeris|digitaliza|scansion|skann|\u626b\u63cf/i],
+  ["copy", /(^|[^a-z])(photo)?copy|copie|kopi|copia|\u590d\u5370/i],
+  ["fax", /(^|[^a-z])(ge)?fax|telecopi|\u4f20\u771f/i],
 ];
 
 function counterFunction(deviceName, hay) {
