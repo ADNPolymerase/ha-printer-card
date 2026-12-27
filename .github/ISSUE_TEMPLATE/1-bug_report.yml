@@ -13,8 +13,8 @@ body:
     id: card_version
     attributes:
       label: "Card version / Version de la carte"
-      description: "HACS > the card > version"
-      placeholder: "3.29.0"
+      description: "Marketplace (formerly HACS) > the card > version / Marketplace (ex HACS) > la carte > version"
+      placeholder: "1.8.1"
     validations:
       required: true
   - type: input
