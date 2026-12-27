@@ -1,4 +1,4 @@
-const CARD_VERSION = "1.8.1";
+const CARD_VERSION = "1.8.2";
 
 console.info(
   "%c HA-PRINTER-CARD %c v" + CARD_VERSION + " ",
@@ -1218,9 +1218,13 @@ function readCartridges(hass, cfg, memory) {
     const described = attrs.description ? `${attrs.color || ""} ${attrs.description}` : "";
     const hay = described || cleanHay(hass, entry.entity, attrs.friendly_name, printerName, cfg.entity);
     const declaredType = attrs.marker_type !== undefined ? attrs.marker_type : attrs.type;
-    const kind = entry.kind || (declaredType !== undefined && /toner|ink/i.test(String(declaredType))
-      ? "ink"
-      : classifyKind(hay));
+    // Waste first: the receptacle is typed "waste-ink", "waste-toner" or
+    // "wasteInk", which name an ink too and drew it as one more cartridge.
+    const kind = entry.kind || (declaredType !== undefined && /waste/i.test(String(declaredType))
+      ? "waste"
+      : declaredType !== undefined && /toner|ink/i.test(String(declaredType))
+        ? "ink"
+        : classifyKind(hay));
     const color = entry.color || detectColor(attrs.color ? `${attrs.color} ${hay}` : hay);
     const attrLow = toNumber(attrs.marker_low_level);
     const low = thresholdOf(hass, cfg.low_threshold);

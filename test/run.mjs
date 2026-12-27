@@ -858,6 +858,27 @@ const wasteRemaining = renderDev('idle', ALERTS, { 'sensor.printer_waste': pct(1
 contains('par defaut un recuperateur se lit comme une capacite restante',
   wasteRemaining, 'Wear part low');
 
+// Issue #12: an Epson maintenance box is typed "wasteInk" by the SNMP
+// integration and "waste-ink" by IPP. The word "ink" in there won, and the box
+// was drawn as one more cartridge, nameless and grey, instead of on its line.
+for (const [who, attrs] of [
+  ['SNMP wasteInk', { type: 'wasteInk', description: 'Maintenance Box' }],
+  ['IPP waste-ink', { marker_type: 'waste-ink' }],
+  ['IPP waste-toner', { marker_type: 'waste-toner' }],
+]) {
+  const box = renderDev('idle', { ...ALERTS, cartridge_style: 'inside' },
+    { 'sensor.printer_maintenance_box': pct(12, 'Maintenance Box', attrs) });
+  check(`#12 ${who}: le bac a sa ligne`, /class="part[^"]*"[\s\S]*?Waste container/.test(box), true);
+  check(`#12 ${who}: ce n'est pas une cartouche`, /Cartridge low/.test(box), false);
+  contains(`#12 ${who}: il previent comme une piece`, alertsOf(box), 'Wear part low');
+}
+// The declared type decides even when the name says nothing about waste.
+const boxNoName = renderDev('idle', ALERTS,
+  { 'sensor.printer_box': pct(12, 'Box', { type: 'wasteInk', description: 'Box T04D1' }) });
+check('#12 le type suffit, sans nom parlant', /Cartridge low/.test(boxNoName), false);
+contains('#12 un vrai type encre reste une cartouche',
+  renderDev('idle', ALERTS, { 'sensor.printer_black': pct(12, 'Black', { type: 'inkCartridge' }) }), 'Cartridge low');
+
 // ── Page counters ────────────────────────────────────────────────────────────
 
 const COUNTERS = {
